@@ -1,0 +1,21 @@
+IMPACT: GST ASSIST
+
+Who benefits
+Our primary users are small GST-registered shopkeepers and traders in rural and semi-urban India: kirana stores, hardware shops and small wholesalers. India has about 1.4 crore active GST registrations, most of them small businesses, and over 1 crore kirana stores. Millions more among India's 6 crore-plus MSMEs, about half of them rural, are unsure whether they even need to register. We will start with Telugu- and Hindi-speaking shopkeepers in Telangana and Andhra Pradesh, aiming for 10,000 active users in year one and 10 lakh within three years as we add languages.
+Local accountants also benefit: they can serve more clients by reviewing prepared returns instead of typing data.
+
+What changes
+Today, a typical shopkeeper keeps bills in a bag, visits an accountant every month, pays an estimated ₹500 to ₹2,000 a month for filing, and often cannot explain what was filed or why. A missed deadline costs ₹50 per day in late fees plus 18% interest on unpaid tax.
+With GST Assist, the same shopkeeper speaks for 30 seconds at closing time ("Sold ₹8,500 today, bought stock for ₹4,000"), photographs purchase bills and hears reminders in their own language before each deadline. At month end, they say "Prepare my return", hear what they owe and why, fix flagged mismatches, approve, pay by UPI and file from their phone. We expect monthly GST work to drop from a half-day trip to about 15 minutes. Most importantly, owners understand their own tax position instead of depending blindly on someone else.
+
+How we'd know it will work
+Through personal connections, we have spoken with shopkeepers in rural and urban areas and built the product around the hurdles they described. In a small pilot, we will compare each shopkeeper with their own past experience and track one signal per hurdle:
+- Not understanding what gets filed: owners can explain what they paid and why.
+- Missed deadlines and late fees: more returns filed on time, fewer late fees.
+- Scattered bills: daily voice records and fewer missing invoices at month end.
+- Confusing English portals: owners finish returns in their own language, with accountants only reviewing.
+- Fear of mistakes: few returns need correction, and owners keep coming back each month.
+
+Main risk
+The biggest risk is a wrong return caused by a misheard amount, a misread invoice or an incorrect tax treatment. Legal responsibility stays with the shopkeeper, so one error could bring penalties and destroy trust among first-time digital users. Noisy shops and regional dialects make speech errors more likely. We reduce this by reading back every figure for confirmation, calculating tax with fixed, tested rules rather than AI, requiring explicit approval before payment or filing, and referring complex cases to a professional. We will start with simple cases before expanding.
+A second limit: real filing requires partnering with an authorised GST Suvidha Provider. Until then, the app prepares returns and guides the final portal step.

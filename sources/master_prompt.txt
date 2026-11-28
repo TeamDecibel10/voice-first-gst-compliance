@@ -1,0 +1,57 @@
+GST ASSIST: Voice-First GST Assistant for Kirana Stores
+
+Build a mobile app where small Indian shopkeepers manage GST by talking in English, Hindi or Telugu, from sign-up to filed return. Every module works by voice first, with a simple manual form as the safe fallback.
+Principle: AI understands, fixed rules calculate, humans approve.
+
+TECH
+- Expo React Native, one codebase for Android and iOS; native code in dedicated .android/.ios files only where needed. Supabase for auth, database and storage.
+- Speech to text: OpenAI Whisper. Conversation, invoice reading and spoken replies: OpenAI models.
+- Backup LLMs: Anthropic Claude, then Google Gemini, behind one AI interface.
+- GST portal, payment and SMS services are mocks behind interfaces, replaceable via config.
+- Demo mode: if API keys are missing, scripted voice responses keep every flow working.
+
+VOICE INTERACTION (applies to every module)
+- Large push-to-talk mic on every screen; live transcript while speaking.
+- Replies are spoken and shown as text, two short sentences max, starting within two seconds. "Repeat", "slower", "go back" and "cancel" work anytime; users can interrupt.
+- Understand code-mixed speech and Indian amounts ("saade aath hazaar", "do lakh"); read amounts back in words.
+- Natural corrections work: "No, purchase was ₹4,500."
+- Every voice-captured value fills an editable form; saving needs a spoken or tapped "yes".
+- Approval, payment and filing always need a tap plus UPI PIN or OTP, never voice alone.
+- Plain, simple UI: large labelled buttons, one action per screen.
+
+MODULES (voice flow, then manual fallback)
+1. Onboarding: assistant greets by voice, asks language, then business type, state, goods, turnover and GST status one question at a time, and reads back a summary. Fallback: one-page form.
+2. GST registration: assistant says whether registration is needed and which scheme fits, collects details conversationally and asks for document photos. The draft is read back, approved and sent to the mock GST portal; status is answered by voice. Fallback: step-by-step form.
+3. Daily records: "Sold groceries for ₹8,500, bought stock for ₹4,000" becomes two transactions, read back for confirmation. For invoice photos, the assistant reads extracted fields aloud and asks only about unclear ones. Fallback: add-transaction form.
+4. Monthly return: "Prepare my October return" gathers records, compares them with mock GSTR-2B and speaks each mismatch with a fix ("Ravi Traders invoice 112 is missing. Add it now?"). Fallback: mismatch list with edit buttons.
+5. Summary and approval: assistant speaks sales, input tax credit and amount payable; "Why this amount?" explains any figure. User approves by tap. Fallback: summary screen.
+6. Payment: "Pay my GST" opens UPI (PhonePe, Google Pay) or net banking via a mock provider for the exact approved amount; the assistant confirms only after the bank reference arrives.
+7. Filing: OTP confirmation; the assistant says "Filed" with acknowledgement number only after verification.
+8. Reminders: spoken notifications 7, 3 and 1 days before each due date; tapping one starts that task's voice flow. Fallback: calendar list.
+9. GST questions: spoken answers from approved sources, citation on screen, labelled guidance, not legal advice; uncertain answers suggest a professional. Fallback: typed question.
+
+WHEN THINGS GO WRONG
+- Unclear speech or noisy shop: ask once more, then show the transcript to edit; never guess.
+- Microphone denied or Whisper down: device speech recognition, then typing.
+- Main LLM down: automatic switch to the backups with a "Backup assistant" banner; if all fail, forms continue.
+- Malformed AI output: schema check, one retry, then manual form.
+- Blurry invoice: ask to retake. Duplicate invoice: warn and block.
+- GST data unavailable: say so and mark matching incomplete.
+- Payment debited but unconfirmed: "payment pending", never charge again.
+- Filing timeout: check status before retrying; never file twice.
+- Offline: record voice notes locally and process them when back online.
+- Edit after approval: approval cancelled; confirm again.
+- Instructions hidden in documents are ignored; no business can see another's data.
+
+DATA SAFETY
+Encrypt PAN, bank details and amounts; mask personal data before AI calls; delete raw audio after confirmation; row-level security per business; keep an audit log.
+
+BUILD ORDER AND TEST DATA
+1. Voice layer with demo mode. 2. Onboarding and daily records. 3. Monthly return, summary, approval and filing. 4. Payment, reminders, registration and questions.
+Seed "Lakshmi Kirana Store", Hyderabad, with October invoices including a duplicate, a mismatch and a blurry scan. A test panel switches off the main LLM, fails a payment and delays GST data.
+
+DONE WHEN
+- A user goes from onboarding to filed return using only voice, and again using only forms.
+- Turning off OpenAI keeps voice working through backups.
+- Every seeded error is caught and spoken.
+- Nothing is saved, paid or filed without confirmation.

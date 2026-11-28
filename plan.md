@@ -15,7 +15,9 @@
 5. Every tax number (rates, limits, due dates, late fees) lives in the `gst_rules` table with an effective-date range and a `verification_status`. Never hardcode tax numbers in UI code or LLM prompts.
 6. When unsure, choose the safer behaviour: ask the user, block the action, or fall back to the manual form. Never guess.
 7. Every screen must work in three ways: voice, touch and keyboard (web). Every screen must survive widths from 320 px to 1440 px and 200% font scale.
-8. All keys, secrets and configuration come from env files. Start from `.env.sample` (repo root), copy it to `.env`, and follow §15.5. Never hardcode a key, model name, threshold or provider choice.
+8. All keys, secrets and configuration come from env files. Start from `.env.sample` (repo root), copy it to `.env`, and follow §15.5. Never hardcode a key, model name, threshold or provider choice. A missing key must not crash the app. The screen explains that the feature is off.
+9. **Judge run.** `docker compose up --build` serves the **web** build on port **3000** with no secrets (§17.4). The first screen is this app, not a default server page. Login and sign-up stay disabled until Supabase is configured. **Try demo** loads the bundled shop JSON. It does not call Supabase.
+10. Write `README.md` and `project.md` at the repo root (§17.5). `Sources/Project.md` is an old brief. Do not overwrite it. The new `project.md` is the technical note for this build.
 
 ### Glossary (use these terms consistently in code; use the plain-language column in the UI)
 
@@ -179,7 +181,8 @@ The assistant replies in the language of the user's latest utterance unless the 
 app/
   _layout.tsx                    # providers: Theme, i18n, QueryClient, Auth, Business, Voice, Toast, ErrorBoundary
   index.tsx                      # redirect: no session → (auth)/welcome; no business → (onboarding); else (app)/(tabs)/home
-  (auth)/welcome.tsx             # Log in | Sign up | Try demo
+  (auth)/welcome.tsx             # Log in | Sign up | Try demo | Handshake (dev flag only)
+  dev/handshake.tsx              # dependency handshake; route absent unless EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL=true (§5.17)
   (auth)/login.tsx
   (auth)/signup.tsx
   (auth)/verify.tsx              # OTP
@@ -234,9 +237,11 @@ Every screen spec covers purpose, layout, voice behaviour, manual fallback, stat
 
 ### 5.1 Welcome
 
-- **Layout:** logo, one-line promise in the device language, three buttons: **Log in**, **Sign up**, **Try demo (Decibel Electronics)**, and a language selector in the top corner.
-- **Try demo:** calls the `demo-session` Edge Function, which returns a session for the shared demo user. The demo password is never in the client bundle. It then lands on Home with the demo banner.
-- **Edge cases:** demo service unavailable shows "Demo is resting, try again in a minute" with retry. On web, audio cannot auto-play until the user taps, so the greeting plays only after the first tap.
+- **Layout:** logo, one-line promise in the device language, and a language selector in the top corner. The buttons depend on whether Supabase is configured.
+- **Supabase configured** (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are both non-empty): three buttons, **Log in**, **Sign up**, **Try demo (Decibel Electronics)**.
+- **Supabase not configured** (the Docker judge run, and any start with those two values empty): **Log in** and **Sign up** are disabled. The screen says **"Running without secrets! So Try A Demo Account"**. **Try demo (Decibel Electronics)** is the primary button. When `EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL=true`, a **Handshake** button is also shown (§5.17). The judge build sets that flag to `false`, so the button is not rendered.
+- **Try demo:** does not call a server and does not create a Supabase user. It loads the bundled shop file `apps/mobile/src/demo/decibel.json` into local storage (AsyncStorage on device, IndexedDB on web) and opens Home with the demo banner. Visitor edits stay on that device only.
+- **Edge cases:** if the JSON fails to parse, show "Demo file could not be opened" with Retry. On web, audio cannot auto-play until the user taps, so the greeting plays only after the first tap. A missing AI key shows "Key not set" on that feature and leaves the rest of the shop usable (§17.4).
 
 ### 5.2 Sign up, log in and OTP
 
@@ -429,8 +434,8 @@ Profile, Business and GST number (scheme, state and GSTIN changes are Tier 3; ow
 ### 5.15 Demo controls (demo account only)
 
 - A persistent slim banner: "Demo shop · changes can be reset". Tapping it shows an explanation and a **Reset demo data** button.
-- **Menu → Reset demo data:** confirmation dialog ("This restores Decibel Electronics to its original data. Changes made by anyone using the demo will be removed.") → progress → success toast plus spoken acknowledgement.
-- A **Demo test panel** (Settings → About → tap the version 7 times, demo and development only) lets the tester simulate: LLM down, all LLMs down, speech-to-text down, payment failure, payment stuck pending, filing timeout, GST data delayed, slow network.
+- **Menu → Reset demo data:** confirmation dialog ("This restores Decibel Electronics on this device. Your demo changes will be removed.") → reload `decibel.json` over the local copy → success toast plus spoken acknowledgement. It does not touch Supabase or any other visitor's browser.
+- A **Demo test panel** (Settings → About → tap the version 7 times, demo and development only, `EXPO_PUBLIC_SHOW_TEST_PANEL=true`) lets the tester simulate faults: LLM down, all LLMs down, speech-to-text down, payment failure, payment stuck pending, filing timeout, GST data delayed, slow network. It does not check whether a service is connected. That is the handshake screen (§5.17).
 - **Restrictions for the demo user:** cannot change phone, email or password, cannot delete the account, cannot link or unlink a GSTIN, cannot change the scheme, cannot invite staff, cannot export to email (download only), AI rate limit of 60 voice turns per hour per device, 10 uploads per hour.
 
 ### 5.16 Staff (included in v1)
@@ -448,6 +453,71 @@ The owner can invite people who work in the shop. One business has one owner. St
 | Export all data | Yes | No |
 
 The server checks the role on every RPC and tool. Hiding a button is not enough. A staff call to `get_profit_summary`, filing, or export returns a permission error.
+
+### 5.17 Handshake (developers only)
+
+One screen shows whether each configured service answers. It does not record a sale, read a bill, send an OTP, or file GST. It is not the fault panel in §5.15.
+
+**Flag.** `EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL`. Local `.env` may set it `true`. The Docker judge image and production set it `false`. When it is `false`, the route `/dev/handshake` is not registered and no Handshake button is rendered.
+
+**How to open it.** No login is required.
+
+- Web: `/dev/handshake`.
+- Welcome, beside **Try demo**, a **Handshake** button, only when the flag is `true`.
+- **Settings → About → Handshake**, in the demo shop and in a signed-in shop, only when the flag is `true`.
+
+**Who runs the checks.** Secret keys are not in the app. `pnpm dev` starts a local-only route that reads the root `.env` and makes the small request. The Docker static export does not include this route. The phone shows the result and never the key. If a provider echoes a key in an error, the route strips it.
+
+**Rows.** Checks run together. Each has a short timeout. **Check again** repeats them. The screen has four groups, in this order. Developers fix **Primary** first. An empty backup is **Not configured**, not **Failed**.
+
+| State | Meaning |
+|---|---|
+| Not configured | The named variable is empty. No request is sent. This is neutral, not a failure. |
+| Incomplete | A set is only partly filled. The empty variable names are listed. No request is sent. |
+| Reachable | The values are set and the small request succeeded. |
+| Failed | The values are set and the request failed. Show a short reason (`401 invalid key`, `timed out after 5 s`). |
+
+**Info icon.** Every row has an **i** icon with the text label "What this is for". A tap opens a short note: what the service does, which screens use it, and what still works if the row is **Not configured** or **Failed**. The note is fixed help text. It does not contain keys and it does not change when the check runs.
+
+**App services** (not model backups):
+
+| Row | Variables | Small request | Info note |
+|---|---|---|---|
+| Supabase app | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | A read the public key is allowed to do. A missing name is listed. | Real login, sign-up, and the signed-in shop. Without it, Welcome disables Log in and Sign up. **Try demo** still opens the local JSON shop. |
+| Supabase admin | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | One admin read the public key cannot do. Separate from the app row. | Migrations, demo seed scripts, and server jobs. The phone never uses this key. The shop screens do not need it. |
+| Twilio | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_MESSAGE_SERVICE_SID` | Read the account only if all three are set. Do not send an SMS. | Phone OTP on Log in and Sign up. Email login still works if this row fails. |
+| Sentry | `EXPO_PUBLIC_SENTRY_DSN`, `SENTRY_DSN_FUNCTIONS` | **Set** or **Not configured**. Do not send an error. | Crash reports for the app and for Edge Functions. The shop works with both empty. |
+
+**Primary** (the shop uses these first; same order as §6.2). One `GEMINI_API_KEY` covers all five. If the key is empty, all five say the key is not configured. If a model id is empty, that row names it. Each filled row gets its own request.
+
+| Row | Variables | Info note |
+|---|---|---|
+| Listening | `GEMINI_API_KEY`, `GEMINI_MODEL_STT` | Turns speech into text on the microphone sheet. If this fails, the user types. |
+| Understanding | `GEMINI_API_KEY`, `GEMINI_MODEL_CHAT` | Decides the sale, stock change, or GST answer, and writes the reply. If this fails, the built-in script handles shop sentences and then the forms. |
+| Bill reading | `GEMINI_API_KEY`, `GEMINI_MODEL_VISION` | Reads a photo or PDF on Scan and Attach bill. If this fails, the manual bill form opens with the picture beside it. |
+| Speaking | `GEMINI_API_KEY`, `GEMINI_MODEL_TTS`, `GEMINI_TTS_VOICE_FEMALE`, `GEMINI_TTS_VOICE_MALE` | Speaks Decibel's reply. If this fails, the reply stays as text. |
+| GST search | `GEMINI_API_KEY`, `GEMINI_MODEL_EMBED` | Finds the GST notes for Ask a GST question. If this fails, shop-number answers still work and open GST essays do not. |
+
+**Fallback 1** (first backup in §6.2). Check these after Primary is **Reachable**.
+
+| Row | Variables | Info note |
+|---|---|---|
+| Listening | `WISPR_API_KEY` | Used only if Gemini listening fails. Smallest listen check. |
+| Understanding | `OPENAI_API_KEY`, `OPENAI_MODEL_CHAT` | Backup brain for the same voice tools. |
+| Bill reading | `OPENAI_API_KEY`, `OPENAI_MODEL_VISION` | Backup reader for Scan and Attach bill. |
+| Speaking | `OPENAI_API_KEY`, `OPENAI_MODEL_TTS`, `OPENAI_TTS_VOICE` | Backup voice for English and Hindi. |
+| GST search | `OPENAI_API_KEY`, `OPENAI_MODEL_EMBED` | Backup search for Ask a GST question. Must output 1536 numbers. |
+
+**Fallback 2** (next backup in §6.2).
+
+| Row | Variables | Info note |
+|---|---|---|
+| Listening | `SARVAM_API_KEY`, `SARVAM_MODEL_STT` | Used only after Gemini and Wispr listening fail. |
+| Understanding | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL_CHAT` | Backup brain after OpenAI. |
+| Bill reading | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL_VISION` | Backup reader after OpenAI vision. |
+| Indic speaking | `SARVAM_API_KEY`, `SARVAM_MODEL_TTS`, `SARVAM_TTS_SPEAKER` | Backup voice for Telugu when Gemini speech fails. |
+
+Typing, the manual bill form, and text on screen are the last resort. They are not rows on this screen.
 
 ---
 
@@ -1114,10 +1184,15 @@ demo_template.*  -- same shape as business tables, holds the canonical demo snap
 
 ```
 / (pnpm workspaces; .npmrc node-linker=hoisted for Expo compatibility)
+README.md                        # summary + every CLI command and what it does (§17.5)
+project.md                       # technical flows and diagrams (§17.5). Not Sources/Project.md
 .env.sample                      # committed: every variable, commented, dummy values (§15.5)
 .env                             # gitignored: real local values (single source of truth)
 scripts/env/                     # env.schema.ts (Zod), check.ts, sync.ts, secrets-push.ts
+docker-compose.yml               # judge command: docker compose up --build → web on port 3000 (§17.4)
+Dockerfile                       # exports the Expo web build and serves that build, not a default page
 apps/mobile/                     # Expo app (android, ios, web)
+  src/demo/decibel.json          # bundled Decibel Electronics shop; no Supabase (§16.9)
   src/config.ts                  # the ONLY place that reads process.env.EXPO_PUBLIC_* (static access, Zod-validated)
   app/                           # routes (§4.3)
   src/theme/                     # palette.ts (TO BE PROVIDED), tokens.ts, typography.ts, useTheme.ts, makeStyles.ts
@@ -1150,7 +1225,7 @@ supabase/
 
 ### 15.2 Postgres RPCs (atomic invariants)
 
-`rpc_create_business`, `rpc_create_transaction(payload, idempotency_key)`, `rpc_update_transaction(id, payload, expected_version)`, `rpc_void_transaction(id, reason)`, `rpc_record_payment`, `rpc_upsert_item`, `rpc_adjust_stock`, `rpc_import_items(rows)`, `rpc_search_items(q)`, `rpc_search_parties(q, kind)`, `rpc_dashboard(from, to)`, `rpc_sales_summary(...)`, `rpc_stock_summary(filter)`, `rpc_dues(direction)`, `rpc_period_status(date)`, `rpc_mark_shop_closed(date)`, internal `next_invoice_number`, `recompute_item_valuation`, and `demo_reset()` (service role only).
+`rpc_create_business`, `rpc_create_transaction(payload, idempotency_key)`, `rpc_update_transaction(id, payload, expected_version)`, `rpc_void_transaction(id, reason)`, `rpc_record_payment`, `rpc_upsert_item`, `rpc_adjust_stock`, `rpc_import_items(rows)`, `rpc_search_items(q)`, `rpc_search_parties(q, kind)`, `rpc_dashboard(from, to)`, `rpc_sales_summary(...)`, `rpc_stock_summary(filter)`, `rpc_dues(direction)`, `rpc_period_status(date)`, `rpc_mark_shop_closed(date)`, internal `next_invoice_number`, and `recompute_item_valuation`. The demo shop does not use these RPCs. It uses the local JSON store (§16.9).
 
 Every write RPC: validates input → checks membership and role → checks the period is open → applies the change → writes stock movements → invalidates affected return versions → writes the audit log, all in **one transaction**. It returns a typed DTO.
 
@@ -1158,10 +1233,7 @@ Every write RPC: validates input → checks membership and role → checks the p
 
 | Function | Purpose | Key controls |
 |---|---|---|
-| `demo-session` | Sign in the shared demo user server-side and run a top-up | rate limit per IP; returns session only |
-| `demo-reset` | Restore the demo snapshot (§16.9) | demo user only; advisory lock; once per 60 s |
-| `demo-topup` (cron 30 min) | Append generated demo events up to now | idempotent via `seed_key` |
-| `voice-turn` | STT → orchestrator → tools → reply → TTS link | JWT, rate limit, Zod, PII mask, number validator |
+| `voice-turn` | STT → orchestrator → tools → reply → TTS link. In the local demo, the same steps run in the app with the scripted parser when no AI key is set. | JWT when Supabase is on; skipped in the local demo |
 | `tts` | Stream audio for a reply (signed token) | short-lived token, cache by hash |
 | `confirm-action` | Execute a pending action | tier enforcement, idempotency, audit |
 | `document-process` | Extract a bill and run checks | type and size checks, schema validation, retries |
@@ -1237,8 +1309,7 @@ One tap on **Try demo** must feel like opening the app of a real shop owner who 
 | Sales bill series | `DE/25-26/0001…` (Jan–Mar 2026), `DE/26-27/0001…` (from 1 Apr 2026) |
 | Shop hours | 10:00–21:30, open all days except configured closed days (default `2026-03-19`, `2026-09-14`; festival dates to verify) |
 | Staff | Suresh K (sales), Imran Pasha (helper) |
-| Demo login identity | `demo@decibel-electronics.example` (reserved `.example` domain), password `Decibel-Demo-Shop-2026` (server only, from `DEMO_USER_PASSWORD`), phone displayed as `+91 90000 12345` (fake), app PIN for approvals `1234` (shown on screen in demo) |
-| Demo business id | `d3c1be10-e1ec-41ec-8b00-dec1be100001` (`DEMO_BUSINESS_ID`). The seed inserts this exact id. It is not generated at runtime. |
+| Demo identity inside the JSON | Shop id `d3c1be10-e1ec-41ec-8b00-dec1be100001`, shown email `demo@decibel-electronics.example`, phone `+91 90000 12345` (fake), approval PIN `1234` (shown on screen). There is no Supabase login for this shop. |
 | Languages | Reply language defaults to English and auto-switches when the visitor speaks Hindi or Telugu |
 
 ### 16.3 Suppliers and B2B customers
@@ -1336,19 +1407,12 @@ See Appendix B. In short: 7 Telangana distributors (intra-state CGST + SGST) and
 
 ### 16.9 Generator, snapshot, top-up and reset
 
-- **Fixed identity:** the seed creates the auth user `DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` and the business row `DEMO_BUSINESS_ID` from `.env`. Those values in `.env.sample` are the live demo values (`demo@decibel-electronics.example`, `Decibel-Demo-Shop-2026`, `d3c1be10-e1ec-41ec-8b00-dec1be100001`). Do not mint a new id.
-- **Generator** (`packages/demo-seed`): a pure, deterministic function `generate({ from, to, now })`. It uses a seeded PRNG (mulberry32, seed `"decibel-electronics-v1"` + day index). It simulates daily sales (Poisson per item from monthly rate × seasonality × weekday × hour), restocking (when `qty ≤ reorder`, a purchase from the item's supplier one to three days later for all of that supplier's low items, quantity up to 2× reorder + 30-day demand), expenses, payments, returns and filings. Every row gets a stable `seed_key` (for example `sale:2026-11-28:003`).
-- **Snapshot:** `pnpm demo:snapshot --to 2026-11-28` writes `supabase/seed/demo_template.sql`, which inserts into the `demo_template.*` tables. It is committed to the repository.
-- **Reset** (`demo-reset`):
-  1. Take an advisory lock.
-  2. Run `demo_reset()` SQL in one transaction: delete every demo business row, insert from `demo_template`, reset sequences, reset the demo profile (language English, voice speed normal, app lock off), clear conversations, pending actions, notifications and memory not in the template, and increment `demo_meta.reset_version`.
-  3. Delete `documents/{demo_id}/user/*` from storage.
-  4. Run the top-up from `template_until + 1` to now.
-  5. Refresh filing statuses using the general rule (§16.7).
-  6. Return in under 5 s (target). Show progress in the UI if it takes longer.
-- **Top-up:** on `demo-session`, every 30 min via cron, and after reset. It inserts generated events with `occurred_at ≤ now()` whose `seed_key` does not exist yet. Seeded rows voided by visitors keep their `seed_key`, so they are not re-inserted.
-- **Concurrency:** the demo is a single shared account by design. All demo clients subscribe to `demo_meta.reset_version` through Realtime. On change they clear caches, refetch, and show a toast: "Demo data was reset". There is also an **automatic nightly reset at 03:00 IST**.
-- **Acceptance test:** after random mutations, reset, then compare checksums of key aggregates (counts and sums per table per month) against the snapshot baseline.
+- **Where the shop lives:** `apps/mobile/src/demo/decibel.json`, committed in the app. **Try demo** copies it into local storage. No demo rows are written to Supabase. `DEMO_USER_EMAIL` is a label inside that file, not a login.
+- **Generator** (`packages/demo-seed`): a pure, deterministic function `generate({ from, to, now })`. It uses a seeded PRNG (mulberry32, seed `"decibel-electronics-v1"` + day index). It simulates daily sales (Poisson per item from monthly rate × seasonality × weekday × hour), restocking (when `qty ≤ reorder`, a purchase from the item's supplier one to three days later for all of that supplier's low items, quantity up to 2× reorder + 30-day demand), expenses, payments, returns and filings. Every row gets a stable `seed_key` (for example `sale:2026-11-28:003`). The same function runs in the browser, so a judge with no server still sees events up to today.
+- **Snapshot:** `pnpm demo:snapshot --to 2026-11-28` writes `apps/mobile/src/demo/decibel.json`. It is committed. On open, the app tops up from the day after that date to now with the same `seed_key` rules, in memory, and saves the result locally.
+- **Reset:** delete the local demo copy and load `decibel.json` again, then top up to now. No database lock and no effect on other devices.
+- **Acceptance test:** after random local edits, reset, then compare checksums of key aggregates (counts and sums per table per month) against the JSON baseline.
+- **One repository, two backs.** Screens call a shop repository. **Try demo** uses the JSON store on the device. A signed-in shop, which exists only after Supabase is configured, uses the RPCs in §15.2. The screens do not know which back is active.
 
 ---
 
@@ -1401,6 +1465,55 @@ See Appendix B. In short: 7 Telangana distributors (intra-state CGST + SGST) and
 - **iOS audio session:** `playsInSilentMode: true` for TTS. Switch to play-and-record while listening.
 - **Web specifics:** the mic needs HTTPS and a user gesture. Audio playback is started from the same gesture chain where possible. Show a "Tap to hear" button if autoplay is blocked. Use blob URLs for media. CORS is handled in functions.
 - **Test matrix (must pass before each milestone closes):** widths 320, 360, 390, 414, 768, 1024, 1440; font scale 1.0, 1.3 and 2.0; light mode (dark mode tokens ready, P2); Android emulator, iOS simulator, Chrome, Safari.
+
+### 17.4 Judge run (Docker, no secrets)
+
+Hackathon reviewers start the **web** app with one command and no keys. Android and iOS stay the same codebase. They are not what this command launches.
+
+| Piece | Rule |
+|---|---|
+| Command | `docker compose up --build` from the repo root |
+| File | `docker-compose.yml` |
+| Port | `3000:3000` |
+| What opens | The Expo **web export** of this app. The first screen is Welcome (§5.1). It must not be an nginx, Node, or framework default page. |
+| Secrets | The image is built with empty `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. No AI, Twilio, or service-role key is passed in. `EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL` and `EXPO_PUBLIC_SHOW_TEST_PANEL` are `false`. The handshake route is not in this image. |
+| Welcome | **Log in** and **Sign up** are disabled. The text is **"Running without secrets! So Try A Demo Account"**. **Try demo** opens Decibel Electronics from `decibel.json`. |
+| Missing feature key | That feature shows **Key not set** and a way to continue (type instead of speak, text instead of voice, manual bill form). The rest of the shop still works. GST filing and payment in the demo stay on the built-in mock. They do not call a portal or a bank. |
+
+The container serves the static web export with a single-page fallback, so a refresh on any route still returns this app.
+
+### 17.5 README and technical note
+
+The build agent writes both files. They stay in the repo. They are not a substitute for this plan.
+
+**`README.md` (repo root).** Open with a brief summary: a voice-first GST assistant for a small shop. One Expo app for Android, iOS, and the web. A demo shop runs with no keys. Supabase is used only when it is configured.
+
+Immediately under that summary, a note in the README:
+
+> This app is for Android and iOS, and it also runs on the web. For the hackathon evaluation, the Docker command builds and serves the web app by default.
+
+Then the commands a person runs, grouped, each with a one-line explanation and the flags that matter. **Docker is the first command group**, so a new teammate sees the one command that runs the web app before any other setup.
+
+| Group | Commands the README must explain |
+|---|---|
+| Docker (first) | `docker compose up --build` (web app on port 3000, no secrets), `docker compose down`. Say this is the command to run first. |
+| Setup | `pnpm install`, `cp .env.sample .env`, `pnpm env:check`, `pnpm env:sync` |
+| Local app | `pnpm dev` (Expo start, all platforms), `pnpm --dir apps/mobile expo start --web`, `--android`, `--ios`, and `expo start --clear` |
+| Web export | `pnpm --dir apps/mobile expo export --platform web` and how the static files are served |
+| Android | `eas build -p android --profile preview` (APK) and `--profile production` (store). Say what each profile writes. |
+| iOS | `eas build -p ios --profile preview` and `--profile production`. Say that a Mac and an Apple account are required to install on a phone. |
+| EAS | `eas login`, `eas init`, `eas build`, `eas submit -p android` and `-p ios`. One line per flag used (`-p`, `--profile`). |
+| Database | `supabase db push` once the Supabase keys exist. Say that the SQL files can be written before those keys exist. |
+
+Do not put real secrets in the README. Point to `.env.sample`.
+
+**`project.md` (repo root).** Technical discussion for someone joining the build. It must include three diagrams (Mermaid is fine):
+
+1. **User flow.** Welcome → no secrets (login disabled, Try demo) or Supabase configured (Log in / Sign up) → Home → a sale or a bill → stock → GST practice or assisted filing.
+2. **App flow.** Screen → shop repository. Demo uses `decibel.json` on the device. A signed-in shop uses Supabase. Voice and bills call the model chain, then fall back as in §6.2.
+3. **Backend flow.** Edge Functions → Postgres RPCs, storage, and the provider adapters (Gemini primary, then the fallbacks). Cron jobs for reminders and cleanup. The handshake route is local-only and is absent from the Docker image.
+
+Keep each diagram readable. A paragraph under each one says what the arrows mean. Do not copy this plan into that file.
 
 ---
 
@@ -1508,8 +1621,8 @@ Each milestone ends with: typecheck clean, lint clean, unit and DB tests green, 
 
 | # | Milestone | Scope | Definition of Done |
 |---|---|---|---|
-| M0 | Foundation | Monorepo, `.env.sample` + `scripts/env` (schema, check, sync, secrets push) + `.gitignore`, `src/config.ts` and `_shared/config.ts`, Expo app (router, theme tokens with placeholder palette, i18n en/hi/te, fonts, responsive shell with tabs/rail and mic dock), Supabase project, migrations skeleton, RLS helper, Sentry, CI (tsc, lint, jest, pgTAP, sync check, env check, secret scan) | App boots on all 3 platforms from a `.env` copied from `.env.sample`. `pnpm env:check` passes. No secret or model name appears in source (grep check in CI). Shell is responsive at all widths. CI is green. |
-| M1 | Auth + Demo data | Welcome, email login and Twilio phone OTP, staff invite, `demo-session`, demo generator + snapshot + `demo_reset` + top-up, core tables + RPCs for transactions, items, stock and parties | "Try demo" opens the one shared shop. Email sign-up works. An invited staff user can sign in. Calibration report is within §16.5 targets. Reset restores the checksums. |
+| M0 | Foundation | Monorepo, `.env.sample` + `scripts/env` (schema, check, sync, secrets push) + `.gitignore`, `README.md` and `project.md` (§17.5), `src/config.ts` and `_shared/config.ts`, Expo app (router, theme tokens with placeholder palette, i18n en/hi/te, fonts, responsive shell with tabs/rail and mic dock), `docker-compose.yml` + `Dockerfile` (§17.4), local handshake route (§5.17), Supabase project, migrations skeleton, RLS helper, Sentry, CI (tsc, lint, jest, pgTAP, sync check, env check, secret scan) | App boots on all 3 platforms from a `.env` copied from `.env.sample`. `docker compose up --build` serves the web app on port 3000 with no secrets, Welcome visible, login disabled, and no handshake route. With the handshake flag on, `/dev/handshake` lists each configured service. `README.md` explains the commands. `project.md` has the three flow diagrams. `pnpm env:check` passes. No secret or model name appears in source (grep check in CI). Shell is responsive at all widths. CI is green. |
+| M1 | Auth + Demo data | Welcome, email login and Twilio phone OTP, staff invite, bundled `decibel.json`, local demo store, reset, client top-up, core tables + RPCs for real signed-in shops | With no Supabase, **Try demo** opens Decibel Electronics from the JSON. Reset restores the checksums. With Supabase set, email sign-up works and an invited staff user can sign in. Calibration report is within §16.5 targets. |
 | M2 | Records + Stock + Insights (manual) | Records tab, forms, detail, bill view and print, Stock tab, item detail, adjust, CSV import, Insights, Home (non-voice parts), parties and dues, staff limits | Manual add, edit and void work end to end. Stock auto-updates. Filed-period lock and duplicate rules are enforced. Dashboards match SQL. A staff login can save a sale and a purchase, and cannot see profit or open filing. |
 | M3 | Voice layer | Recorder and player (native and web), `voice-turn`, providers + fallbacks + scripted mode, tools, pending actions, tiers, templates, number parsing and words (en/hi/te), acknowledgements, session commands, assistant screen | The golden utterance set (Appendix C) passes at ≥90% intent accuracy in en/hi/te. Tier enforcement is tested. Works with no API keys (scripted). |
 | M4 | Bills | Capture (multi-part), batch upload, image + PDF (digital and scanned), `document-process` with provider PDF capability and text layer, classification (§9.5), validation, party and line mapping with learned aliases (§9.6), review UX, attachments strip + viewer + attach-later verify mode (§9.7), duplicates, retake, all sample bills (§16.8) | Every sample bill (printed, e-invoice, thermal, handwritten en and te/hi, digital and scanned PDF, credit note, challan, problem cases) produces the expected transaction type, party, lines, totals and stock effect, with the original attached and viewable on Android, iOS and Web. The golden set meets the §9.8 accuracy targets with **zero silent errors** on totals and quantities. |
@@ -1550,7 +1663,7 @@ Each milestone ends with: typecheck clean, lint clean, unit and DB tests green, 
 
 1. **Composition first.** The full filing engine is built for composition (CMP-08 + GSTR-4) in v1. Regular filing is Milestone 7. The data model supports both from day one.
 2. **Honest filing modes.** Mock for demo and development. Assisted (guided portal filing + ARN capture) for real production users until a GSP partnership exists.
-3. **One shared demo account with reset**, confirmed. Every visitor opens the same Decibel Electronics shop. Realtime refresh and a nightly auto-reset keep it tidy. A separate sandbox per visitor is not in v1.
+3. **The demo shop is a bundled JSON file**, not a Supabase user. **Try demo** works with no keys and no cloud. Each device keeps its own edits. Reset reloads the file (§16.9, §17.4).
 4. **The demo store registered on 1 Jan 2026.** This makes "three filed quarters" true on 28 Nov 2026 and keeps the data volume manageable (about 11 months). The data is generated relative to the real current date, so it is always "up to today".
 5. **Practice filing in the demo** for the open quarter, because real filing for Oct–Dec opens only on 1 Jan 2027.
 6. **Amounts are not column-encrypted** (aggregation needs them). PII is encrypted. RLS + at-rest encryption protect amounts.
@@ -1565,7 +1678,10 @@ Each milestone ends with: typecheck clean, lint clean, unit and DB tests green, 
 15. **The platform team keeps GST rules ready.** They update late fees, the GSTR-4 due date, state thresholds and HSN rates from official notifications before production and whenever those notifications change (§10.1). The app reads the saved table. It does not poll the GST portal.
 16. **Deletion keeps tax records.** A deletion request removes personal data and keeps bills, returns and filings for 72 months with the personal identifiers removed.
 17. **The assistant is named Decibel.** The default voice is female. The user can switch to a male voice in Settings. The name does not change.
-18. **Staff logins are in v1.** Staff can record sales and purchases. They cannot see profit or file GST (§5.16).
+18. **Staff logins are in v1.** Staff can record sales and purchases. They cannot see profit or file GST (§5.16). Staff invite needs Supabase. The local demo has no staff invite.
+19. **Docker serves the web app on port 3000 with no secrets.** Login and sign-up are disabled until Supabase is set. The demo shop is the bundled JSON (§17.4).
+20. **Handshake is a developer screen.** Rows are grouped App services, Primary, Fallback 1, and Fallback 2. Each row has an info note for which screens it powers. It checks only configured env vars, names any missing variable, and does not run inside the judge build (§5.17).
+21. **`README.md` and `project.md` ship with the repo.** The README opens with a short summary and a note that the app is Android, iOS, and web, and that Docker serves the web app for the hackathon. The Docker command is the first command. `project.md` has the user, app, and backend diagrams. `Sources/Project.md` stays untouched (§17.5).
 
 **Open questions:** none. The seven questions above are decided.
 
@@ -1749,7 +1865,7 @@ Official sources: gst.gov.in, tutorial.gst.gov.in, cbic-gst.gov.in, gstcouncil.g
 | # | Group | Examples | Target |
 |---|---|---|---|
 | 0 | Environment | `APP_ENV`, `BUSINESS_TIMEZONE_DEFAULT`, `LOG_LEVEL` | FN, CLI |
-| 1 | Mobile / web app (public) | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EXPO_PUBLIC_FUNCTIONS_URL`, `EXPO_PUBLIC_DEMO_ENABLED`, `EXPO_PUBLIC_SENTRY_DSN` | APP |
+| 1 | Mobile / web app (public) | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EXPO_PUBLIC_FUNCTIONS_URL`, `EXPO_PUBLIC_DEMO_ENABLED`, `EXPO_PUBLIC_SHOW_TEST_PANEL`, `EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL`, `EXPO_PUBLIC_SENTRY_DSN` | APP |
 | 2 | Supabase tooling | `SUPABASE_PROJECT_REF`, `SUPABASE_SERVICE_ROLE_KEY` (secret), `SUPABASE_DB_PASSWORD` (secret), `SUPABASE_ACCESS_TOKEN` (secret) | CLI |
 | 3 | AI mode and routing | `AI_MODE`, `AI_PROVIDER_ORDER_CHAT/VISION/STT/EMBED`, `AI_REQUEST_TIMEOUT_MS`, circuit breaker, `PII_MASKING_ENABLED` | FN |
 | 4–8 | AI providers | `GEMINI_API_KEY` + `GEMINI_MODEL_CHAT/VISION/STT/TTS/EMBED` (primary, including speech-to-text); `WISPR_API_KEY` (speech-to-text fallback 1; leave empty when Wispr is not issuing keys); `OPENAI_API_KEY` + models (fallback 1 for chat, vision, spoken replies and embeddings; not in the speech-to-text chain); `ANTHROPIC_API_KEY` + models (fallback 2 for chat and vision); `SARVAM_API_KEY` + models (speech-to-text fallback 2, and optional Indic spoken-reply backup) | FN (secrets) |
@@ -1761,7 +1877,7 @@ Official sources: gst.gov.in, tutorial.gst.gov.in, cbic-gst.gov.in, gstcouncil.g
 | 14 | Payments | `PAYMENT_PROVIDER`, `PAYMENT_GATEWAY_*` (secrets, future), `MOCK_PAYMENT_DELAY_MS`, `CHALLAN_VALIDITY_DAYS` | FN |
 | 15 | SMS / OTP login | `SMS_PROVIDER` (`twilio` at launch), `TWILIO_*` (secrets). Email login does not need these. | FN, CLI |
 | 16 | Security | `PII_ENCRYPTION_KEY` (secret), `CRON_SECRET` (secret), `CORS_ALLOWED_ORIGINS`, `RATE_LIMIT_*` | FN |
-| 17 | Demo | `DEMO_ENABLED`, `DEMO_USER_EMAIL/PASSWORD` (secret), `DEMO_BUSINESS_ID`, `DEMO_APPROVAL_PIN`, `DEMO_SEED`, `DEMO_DATA_START_DATE`, `DEMO_TEMPLATE_UNTIL`, `DEMO_ALLOW_PRACTICE_FILING`, `DEMO_NIGHTLY_RESET(_TIME_IST)` | FN, CLI |
+| 17 | Demo | `EXPO_PUBLIC_DEMO_ENABLED`, `DEMO_USER_EMAIL`, `DEMO_SHOP_ID`, `DEMO_APPROVAL_PIN`, `DEMO_SEED`, `DEMO_DATA_START_DATE`, `DEMO_TEMPLATE_UNTIL`, `DEMO_ALLOW_PRACTICE_FILING`. The shop file is `decibel.json`, not a Supabase user. | APP, CLI |
 | 18 | Reminders | `REMINDER_CRON_TIME_IST`, `DAILY_SALES_REMINDER_DEFAULT_TIME`, `QUIET_HOURS_DEFAULT`, `EXPO_PUBLIC_MAX_LOCAL_NOTIFICATIONS` | FN (+APP) |
 | 19 | Observability | `SENTRY_DSN_FUNCTIONS`, `SENTRY_AUTH_TOKEN` (secret) | FN, CLI |
 | 20 | Build and CI | `EAS_PROJECT_ID`, `EXPO_TOKEN` (secret) | CLI |

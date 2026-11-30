@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#e5e8ee", "outline-variant": "#c6c6cd", "primary-container": "#131b2e", "error": "#ba1a1a", "on-surface-variant": "#45464d", "primary-fixed": "#dae2fd", "on-surface": "#181c20", "surface-container-highest": "#e0e3e8", "on-tertiary-fixed-variant": "#574425", "surface-dim": "#d7dadf", "inverse-primary": "#bec6e0", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#bec6e0", "on-tertiary-fixed": "#271901", "surface-variant": "#e0e3e8", "surface-tint": "#565e74", "secondary-container": "#d5e3fc", "surface-container-low": "#f1f4f9", "secondary-fixed-dim": "#b9c7df", "on-primary": "#ffffff", "on-background": "#181c20", "tertiary-fixed": "#fcdeb5", "on-error-container": "#93000a", "surface": "#f7f9ff", "on-secondary-fixed": "#0d1c2e", "secondary-fixed": "#d5e3fc", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#dec29a", "secondary": "#515f74", "on-tertiary-container": "#98805d", "on-error": "#ffffff", "on-primary-fixed": "#131b2e", "on-secondary-fixed-variant": "#3a485b", "on-primary-container": "#7c839b", "on-tertiary": "#ffffff", "background": "#f7f9ff", "tertiary-container": "#271901", "error-container": "#ffdad6", "inverse-surface": "#2d3135", "tertiary": "#000000", "on-secondary-container": "#57657a", "primary": "#000000", "surface-bright": "#f7f9ff", "inverse-on-surface": "#eef1f6", "surface-container": "#ebeef3", "outline": "#76777d", "on-primary-fixed-variant": "#3f465c" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "1rem", "gutter": "1rem", "gutter-tablet": "1.5rem", "space-xl": "2rem", "margin-tablet": "1.5rem", "space-lg": "1.5rem", "margin": "1rem", "space-sm": "0.5rem" }, fontFamily: { "headline-md": ["Inter"], "headline-md-mobile": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"], "title-md": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "display-currency": ["Inter"], "title-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "body-lg": ["Inter"], "label-lg": ["Inter"], "body-md": ["Inter"] }, fontSize: { "headline-md": ["22px", { lineHeight: "28px", fontWeight: "600" }], "headline-md-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.5px", fontWeight: "600" }], "headline-lg": ["30px", { lineHeight: "38px", fontWeight: "700" }], "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }], "label-md": ["14px", { lineHeight: "18px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }], "display-currency": ["32px", { lineHeight: "40px", fontWeight: "700" }], "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "label-lg": ["16px", { lineHeight: "20px", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;line-height:1;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex flex-col justify-center text-left"><div class="flex items-center gap-space-xs"><span class="font-title-lg text-title-lg text-on-surface tracking-tight leading-none">Decibel Electronics</span><span class="font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold tracking-wide">GSTIN VERIFIED</span></div><span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-none">Retailer Counter #01</span></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button aria-label="User Profile Menu" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></button></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-28 bg-surface"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">3 customers</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">To Receive (Customers)</span>
+<span class="font-headline-md-mobile text-headline-md-mobile text-on-surface tracking-tight mt-0.5" id="summary-receive">₹3,450</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container">1 supplier</span>
+</div>
+<div class="flex flex-col mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">To Pay (Suppliers)</span>
+<span class="font-headline-md-mobile text-headline-md-mobile text-on-surface tracking-tight mt-0.5" id="summary-pay">₹4,000</span>
+</div>
+</div>
+</div>
+<div aria-label="Payment filters" class="bg-surface-container-low rounded-xl p-1 flex items-center gap-1 overflow-x-auto" role="tablist">
+<button class="filter-tab flex-1 min-w-fit px-3 py-2.5 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-all whitespace-nowrap" data-filter="all">
+      All
+    </button>
+<button class="filter-tab flex-1 min-w-fit px-3 py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-filter="customer">
+      Customer Dues
+    </button>
+<button class="filter-tab flex-1 min-w-fit px-3 py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-filter="supplier">
+      Supplier Dues
+    </button>
+<button class="filter-tab flex-1 min-w-fit px-3 py-2.5 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" data-filter="history">
+      History
+    </button>
+</div>
+<section class="flex flex-col gap-space-sm" id="section-dues">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-title-md text-title-md text-on-surface">Pending Dues</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="dues-count-badge">2 active</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="dues-list">
+<div class="due-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm transition-all" data-amount="500" data-due-type="customer">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md">SK</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Suresh Kumar</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-body-sm text-body-sm text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full">Customer Due</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-title-lg text-title-lg text-on-surface">₹500</span>
+<button class="h-11 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md active:scale-95 transition-transform flex items-center gap-1" onclick="settleDue(this, 'Suresh Kumar', 500, 'customer')" type="button">
+<span>Receive</span>
+</button>
+</div>
+</div>
+<div class="due-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm transition-all" data-amount="4000" data-due-type="supplier">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md">SC</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Sharma Cable Agency</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-body-sm text-body-sm text-on-error-container bg-error-container px-2 py-0.5 rounded-full">Supplier Due</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-title-lg text-title-lg text-on-surface">₹4,000</span>
+<button class="h-11 px-4 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md active:scale-95 transition-transform flex items-center gap-1" onclick="settleDue(this, 'Sharma Cable Agency', 4000, 'supplier')" type="button">
+<span>Pay</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden bg-surface-container-low rounded-xl p-space-lg flex flex-col items-center justify-center text-center gap-space-xs" id="dues-empty">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">All dues settled!</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Your counter ledger is completely up to date.</span>
+</div>
+</section>
+<section class="flex flex-col gap-space-sm mt-space-xs" id="section-history">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-title-md text-title-md text-on-surface">Recent Payment History</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">October</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="history-list">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Ramesh Traders</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Received via UPI</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-title-md text-title-md text-on-surface">+₹4,500</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">17 Oct</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Anker Tech Distributors</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Paid via Cash</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-title-md text-title-md text-error">-₹8,000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">16 Oct</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Suresh Kumar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Partial Payment (UPI)</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-title-md text-title-md text-on-surface">+₹750</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">17 Oct</span>
+</div>
+</div>
+</div>
+</section>
+<div class="hidden fixed bottom-24 left-4 right-4 z-40 bg-primary text-on-primary rounded-xl p-space-md shadow-lg flex items-center justify-between gap-space-sm transition-all" id="toast-banner">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md truncate" id="toast-message">Payment recorded</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const sectionDues = document.getElementById('section-dues');
+    const sectionHistory = document.getElementById('section-history');
+    const dueCards = document.querySelectorAll('.due-card');
+    const duesEmpty = document.getElementById('dues-empty');
+    const duesCountBadge = document.getElementById('dues-count-badge');
+
+    let currentFilter = 'all';
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+
+      filterTabs.forEach(tab => {
+        const isActive = tab.dataset.filter === filter;
+        if (isActive) {
+          tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.add('text-on-surface-variant');
+        }
+      });
+
+      if (filter === 'history') {
+        sectionDues.classList.add('hidden');
+        sectionHistory.classList.remove('hidden');
+        return;
+      }
+
+      sectionDues.classList.remove('hidden');
+      if (filter === 'all') {
+        sectionHistory.classList.remove('hidden');
+      } else {
+        sectionHistory.classList.add('hidden');
+      }
+
+      let visibleCount = 0;
+      dueCards.forEach(card => {
+        if (card.dataset.settled === 'true') {
+          card.classList.add('hidden');
+          return;
+        }
+        const type = card.dataset.dueType;
+        if (filter === 'all' || filter === type) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      duesCountBadge.textContent = visibleCount + ' active';
+      if (visibleCount === 0) {
+        duesEmpty.classList.remove('hidden');
+      } else {
+        duesEmpty.classList.add('hidden');
+      }
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        applyFilter(tab.dataset.filter);
+      });
+    });
+
+    window.settleDue = function(btn, name, amount, type) {
+      const card = btn.closest('.due-card');
+      card.dataset.settled = 'true';
+      card.style.opacity = '0.4';
+      card.style.transform = 'scale(0.98)';
+
+      setTimeout(() => {
+        applyFilter(currentFilter);
+      }, 220);
+
+      const historyList = document.getElementById('history-list');
+      const isReceive = type === 'customer';
+      const newEntry = document.createElement('div');
+      newEntry.className = 'bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm';
+      newEntry.innerHTML = `
+        <div class="flex items-center gap-space-sm min-w-0">
+          <div class="w-10 h-10 rounded-full ${isReceive ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high text-on-surface-variant'} flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">${isReceive ? 'qr_code_2' : 'payments'}</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title-md text-title-md text-on-surface truncate">${name}</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant truncate">${isReceive ? 'Received via UPI' : 'Paid via Cash'}</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-end shrink-0">
+          <span class="font-title-md text-title-md ${isReceive ? 'text-on-surface' : 'text-error'}">${isReceive ? '+' : '-'}&#8377;${amount.toLocaleString('en-IN')}</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Just now</span>
+        </div>
+      `;
+      historyList.prepend(newEntry);
+
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = `${isReceive ? 'Received' : 'Paid'} ₹${amount.toLocaleString('en-IN')} — ${name}`;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    };
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary font-semibold"><div class="relative flex items-center justify-between h-16 px-space-xs max-w-md mx-auto"><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm leading-none">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="records" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm leading-none">Records</span></a></div><div class="relative -top-5 flex flex-col items-center justify-center px-space-xs z-10"><button aria-label="Voice Assistant Action" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_8px_16px_rgba(0,0,0,0.24)] ring-4 ring-surface active:scale-95 transition-transform"><span class="material-symbols-outlined text-[28px]">mic</span></button><span class="font-label-sm text-[11px] text-on-surface-variant font-medium mt-1 leading-none">Speak</span></div><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="stock" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm leading-none">Stock</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="gst" href="#"><span class="material-symbols-outlined text-[22px]">account_balance</span><span class="font-label-sm text-label-sm leading-none">GST</span></a></div></div></nav></body></html>

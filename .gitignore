@@ -1,0 +1,16 @@
+node_modules
+.expo
+dist
+.expo-export
+.env
+.env.*
+!.env.sample
+apps/mobile/.env
+supabase/functions/.env
+*.pem
+*.p12
+*.keystore
+google-services.json
+GoogleService-Info.plist
+.DS_Store
+coverage

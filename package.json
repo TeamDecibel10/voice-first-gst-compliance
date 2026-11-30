@@ -1,0 +1,15 @@
+{
+  "name": "gst-assist",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "env:check": "node scripts/env/check.mjs",
+    "env:sync": "node scripts/env/sync.mjs",
+    "secrets:push": "node scripts/env/secrets-push.mjs",
+    "dev": "node scripts/env/sync.mjs && node scripts/dev/start.mjs",
+    "dev:app": "pnpm -C apps/mobile start",
+    "demo:snapshot": "node --experimental-strip-types packages/demo-seed/src/cli.ts",
+    "test": "pnpm --dir packages/gst-core test && pnpm --dir packages/assistant test",
+    "typecheck": "pnpm --dir packages/gst-core typecheck && pnpm --dir packages/assistant typecheck && pnpm --dir apps/mobile typecheck"
+  }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f7f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-fixed": "#fcdeb5", "on-secondary-fixed": "#0d1c2e", "secondary-fixed-dim": "#b9c7df", "primary-fixed": "#dae2fd", "error-container": "#ffdad6", "inverse-primary": "#bec6e0", "on-tertiary-fixed-variant": "#574425", "on-error-container": "#93000a", "on-background": "#181c20", "outline-variant": "#c6c6cd", "surface-bright": "#f7f9ff", "surface-tint": "#565e74", "secondary-fixed": "#d5e3fc", "on-surface": "#181c20", "on-primary-fixed": "#131b2e", "surface-container-highest": "#e0e3e8", "on-primary-fixed-variant": "#3f465c", "surface-variant": "#e0e3e8", "secondary": "#515f74", "tertiary-container": "#271901", "tertiary-fixed-dim": "#dec29a", "on-surface-variant": "#45464d", "surface-container": "#ebeef3", "outline": "#76777d", "surface-container-low": "#f1f4f9", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "on-error": "#ffffff", "inverse-on-surface": "#eef1f6", "on-secondary-container": "#57657a", "surface-dim": "#d7dadf", "on-primary-container": "#7c839b", "secondary-container": "#d5e3fc", "on-tertiary-fixed": "#271901", "primary-container": "#131b2e", "error": "#ba1a1a", "inverse-surface": "#2d3135", "primary-fixed-dim": "#bec6e0", "tertiary": "#000000", "on-tertiary-container": "#98805d", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface": "#f7f9ff", "surface-container-high": "#e5e8ee", "background": "#f7f9ff", "primary": "#000000", "on-secondary-fixed-variant": "#3a485b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-tablet": "1.5rem", "space-xl": "2rem", "space-sm": "0.5rem", "gutter": "1rem", "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter-tablet": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "label-lg": ["Inter"], "headline-md": ["Inter"], "title-md": ["Inter"], "headline-md-mobile": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "display-currency": ["Inter"], "body-md": ["Inter"], "title-lg": ["Inter"] }, fontSize: { "label-lg": ["16px", { lineHeight: "20px", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", fontWeight: "600" }], "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }], "headline-md-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.5px", fontWeight: "600" }], "label-md": ["14px", { lineHeight: "18px", fontWeight: "600" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-lg": ["30px", { lineHeight: "38px", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }], "display-currency": ["32px", { lineHeight: "40px", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="GST Assist Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDulIxFoTuEgwQ-Y-tXb2O2QLgmWfdyd1Z5w9KlmTe7ND254Oo6-Xn32Wv6A5s73IU_ll0DD5FP-R7HxuWro42RyiFYKTsPDIPMR4KlQRXmVrjTSCHDLWiQW0vD1MsqZNsSb7wNUCCuP7LIIu5dMyk-IPvoU96lNF7Dq9Kpp4eXSphoOnhAfAFMoxxIO65JnTqvefdl3oUQVw7_WbL5OljXJ3Del3sSztK-vA0qUaVXwQ"/><h1 class="font-title-md text-title-md text-on-surface truncate max-w-[140px]">Gstin Onboarding Step</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Voice Guide Help" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">mic</span></button><button aria-label="Language Toggle" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">translate</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-14 pb-safe bg-surface flex-1"><div class="flex flex-col w-full pb-6">
+<!-- Progress Stepper Segment -->
+<div class="pt-2 pb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-secondary tracking-wide uppercase">Step 4 of 7: Business Identity</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">57%</span>
+</div>
+<div class="grid grid-cols-7 gap-1.5 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-surface-container-high rounded-full"></div>
+<div class="h-full bg-surface-container-high rounded-full"></div>
+<div class="h-full bg-surface-container-high rounded-full"></div>
+</div>
+</div>
+<!-- Screen Header -->
+<div class="flex flex-col gap-1 mb-5">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Enter your GSTIN</h2>
+<p class="font-body-md text-body-md text-secondary">
+      Your 15-digit GST identification number helps verify your business with the GST portal.
+    </p>
+</div>
+<!-- Input Mode Selector Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 mb-5 no-scrollbar">
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all shrink-0" id="tab-type" onclick="setMode('type')" type="button">
+<span class="material-symbols-outlined text-[18px]">keyboard</span>
+<span>Type Number</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all shrink-0" id="tab-speak" onclick="setMode('speak')" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+<span>Speak GSTIN</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all shrink-0" id="tab-scan" onclick="setMode('scan')" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+<span>Scan Certificate</span>
+</button>
+</div>
+<!-- Active Input Display Container -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-secondary" for="gstin-input">
+        15-Digit GST Identification Number
+      </label>
+<span class="font-label-sm text-label-sm text-secondary" id="char-counter">15 / 15</span>
+</div>
+<!-- High-Contrast Input Container -->
+<div class="relative flex items-center bg-surface-container-low rounded-lg p-3 transition-colors focus-within:bg-surface-container-lowest focus-within:shadow-md">
+<span class="material-symbols-outlined text-secondary mr-2 text-[22px]">badge</span>
+<input aria-label="15-digit GSTIN" autocomplete="off" class="w-full bg-transparent font-title-lg text-title-lg tracking-widest uppercase font-mono text-on-surface placeholder:text-outline focus:outline-none" id="gstin-input" maxlength="15" oninput="handleInput(this)" spellcheck="false" type="text" value="37AAAAA0000A1Z5"/>
+<button aria-label="Clear field" class="p-1 rounded-full text-secondary hover:text-on-surface transition-colors" onclick="clearInput()" type="button">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+<!-- Structured Monospace Anatomy Breakdown -->
+<div class="mt-3.5 pt-3 bg-surface-container-low/70 rounded-lg p-2.5">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="font-label-sm text-label-sm">Format Breakdown</span>
+</div>
+<div class="flex items-center justify-between text-center font-mono">
+<div class="flex-1 bg-surface-container-lowest py-1 rounded">
+<div class="font-label-md text-label-md font-bold text-on-surface">37</div>
+<div class="font-body-sm text-body-sm text-secondary scale-90">State (AP)</div>
+</div>
+<span class="text-outline px-1">+</span>
+<div class="flex-[2] bg-surface-container-lowest py-1 rounded">
+<div class="font-label-md text-label-md font-bold text-on-surface">AAAAA0000A</div>
+<div class="font-body-sm text-body-sm text-secondary scale-90">Entity PAN</div>
+</div>
+<span class="text-outline px-1">+</span>
+<div class="flex-1 bg-surface-container-lowest py-1 rounded">
+<div class="font-label-md text-label-md font-bold text-on-surface">1Z5</div>
+<div class="font-body-sm text-body-sm text-secondary scale-90">Checksum</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Voice & Camera Drawer Panels (Hidden state toggles) -->
+<div class="hidden mb-4 p-4 rounded-xl bg-secondary-container text-on-secondary-fixed shadow-sm" id="panel-voice">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Voice Dictation Ready</h4>
+<p class="font-body-sm text-body-sm text-secondary">Say your 15 digits clearly in English or Hindi</p>
+</div>
+</div>
+<button class="text-secondary hover:text-on-surface" onclick="setMode('type')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 text-center">
+<p class="font-label-md text-label-md text-secondary italic">"3-7-Double A-Triple A-0-0-0-0-A-1-Z-5"</p>
+</div>
+</div>
+<div class="hidden mb-4 p-4 rounded-xl bg-surface-container-high text-on-surface shadow-sm" id="panel-scan">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">center_focus_strong</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md">Align GST Certificate</h4>
+<p class="font-body-sm text-body-sm text-secondary">Point camera at registration header or QR</p>
+</div>
+</div>
+<button class="text-secondary hover:text-on-surface" onclick="setMode('type')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="h-28 w-full bg-surface-container-highest rounded-lg flex flex-col items-center justify-center relative overflow-hidden">
+<div class="w-40 h-20 rounded bg-surface-container-lowest/80 flex items-center justify-center flex-col gap-1">
+<span class="material-symbols-outlined text-[28px] text-primary">document_scanner</span>
+<span class="font-label-sm text-label-sm text-secondary">Tap to launch camera</span>
+</div>
+</div>
+</div>
+<!-- Live Verification Card / State -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-4">
+<!-- Live Verified Status (Active default demonstration) -->
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Sri Lakshmi Kirana & General Stores</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed">
+            Active
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5 truncate">
+          Registered Proprietorship • Vijayawada, Andhra Pradesh
+        </p>
+</div>
+</div>
+<!-- Subtle divider shadow replacement -->
+<div class="h-px w-full bg-surface-container my-3.5"></div>
+<!-- Plain-language validation & offline resilience notice -->
+<div class="bg-surface-container-low rounded-lg p-3 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">sync_saved_locally</span>
+<p class="font-body-sm text-body-sm text-secondary leading-snug">
+<strong class="text-on-surface font-medium">Auto-background sync:</strong> If the GST portal is slow or offline, you can continue immediately. Your trade credentials will auto-verify in the background.
+      </p>
+</div>
+</div>
+<!-- Kirana Trust Micro-Illustration Card -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center shrink-0 text-primary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+</div>
+<div class="flex-1 min-w-0">
+<h5 class="font-label-md text-label-md text-on-surface truncate">Instant 3B & 1 filing access</h5>
+<p class="font-body-sm text-body-sm text-secondary truncate">Automated HSN codes will be linked to your portal account</p>
+</div>
+</div>
+<!-- Primary Sticky/Action Group -->
+<div class="mt-auto flex flex-col gap-3">
+<!-- Primary 52px CTA -->
+<button class="w-full h-[52px] bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all" id="submit-btn" onclick="handleVerify()" type="button">
+<span>Verify & Continue</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Subtle Secondary Option -->
+<button class="w-full py-2.5 text-center font-label-md text-label-md text-secondary hover:text-on-surface transition-colors flex items-center justify-center gap-1" onclick="handleSkip()" type="button">
+<span>Don't have GSTIN handy? Add later</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<script>
+  function handleInput(input) {
+    input.value = input.value.toUpperCase();
+    const count = input.value.length;
+    document.getElementById('char-counter').innerText = count + ' / 15';
+  }
+
+  function clearInput() {
+    const input = document.getElementById('gstin-input');
+    input.value = '';
+    input.focus();
+    document.getElementById('char-counter').innerText = '0 / 15';
+  }
+
+  function setMode(mode) {
+    const tabType = document.getElementById('tab-type');
+    const tabSpeak = document.getElementById('tab-speak');
+    const tabScan = document.getElementById('tab-scan');
+    const panelVoice = document.getElementById('panel-voice');
+    const panelScan = document.getElementById('panel-scan');
+
+    const resetTabs = () => {
+      [tabType, tabSpeak, tabScan].forEach(t => {
+        t.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all shrink-0';
+      });
+      panelVoice.classList.add('hidden');
+      panelScan.classList.add('hidden');
+    };
+
+    resetTabs();
+
+    if (mode === 'type') {
+      tabType.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all shrink-0';
+      document.getElementById('gstin-input').focus();
+    } else if (mode === 'speak') {
+      tabSpeak.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all shrink-0';
+      panelVoice.classList.remove('hidden');
+    } else if (mode === 'scan') {
+      tabScan.className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all shrink-0';
+      panelScan.classList.remove('hidden');
+    }
+  }
+
+  function handleVerify() {
+    const btn = document.getElementById('submit-btn');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Verifying with Portal...</span>';
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Verified & Saved</span>';
+    }, 1200);
+  }
+
+  function handleSkip() {
+    alert('You can enter your GSTIN anytime from Business Settings.');
+  }
+</script></main></body></html>

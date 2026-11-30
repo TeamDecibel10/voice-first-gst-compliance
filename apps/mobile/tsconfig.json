@@ -1,0 +1,11 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
+  },
+  "include": ["app", "src", "app.json", "../../packages/gst-core/src", "../../packages/demo-seed/src", "../../packages/assistant/src"],
+  "exclude": ["../../packages/gst-core/src/**/*.test.ts", "../../packages/assistant/src/**/*.test.ts", "../../packages/demo-seed/src/cli.ts"]
+}

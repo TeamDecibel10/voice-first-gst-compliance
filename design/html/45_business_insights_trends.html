@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#e0e3e8", "inverse-surface": "#2d3135", "on-secondary-container": "#57657a", "tertiary-container": "#271901", "tertiary-fixed-dim": "#dec29a", "secondary": "#515f74", "surface-container-highest": "#e0e3e8", "on-tertiary-fixed-variant": "#574425", "secondary-container": "#d5e3fc", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#fcdeb5", "error-container": "#ffdad6", "surface-dim": "#d7dadf", "on-primary-fixed-variant": "#3f465c", "outline-variant": "#c6c6cd", "secondary-fixed": "#d5e3fc", "primary-container": "#131b2e", "surface-container-low": "#f1f4f9", "on-error-container": "#93000a", "on-secondary-fixed": "#0d1c2e", "on-background": "#181c20", "secondary-fixed-dim": "#b9c7df", "error": "#ba1a1a", "primary-fixed": "#dae2fd", "outline": "#76777d", "on-surface-variant": "#45464d", "on-surface": "#181c20", "on-error": "#ffffff", "on-tertiary-fixed": "#271901", "on-secondary": "#ffffff", "tertiary": "#000000", "on-primary-fixed": "#131b2e", "surface-container-high": "#e5e8ee", "inverse-on-surface": "#eef1f6", "surface": "#f7f9ff", "inverse-primary": "#bec6e0", "background": "#f7f9ff", "on-primary-container": "#7c839b", "on-secondary-fixed-variant": "#3a485b", "surface-bright": "#f7f9ff", "surface-tint": "#565e74", "primary-fixed-dim": "#bec6e0", "on-tertiary-container": "#98805d", "on-tertiary": "#ffffff", "primary": "#000000", "on-primary": "#ffffff", "surface-container": "#ebeef3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-tablet": "1.5rem", "space-md": "1rem", "margin": "1rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem" }, "fontFamily": { "label-md": ["Inter"], "headline-md": ["Inter"], "title-md": ["Inter"], "body-lg": ["Inter"], "label-lg": ["Inter"], "title-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "display-currency": ["Inter"], "headline-md-mobile": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"] }, "fontSize": { "label-md": ["14px", {"lineHeight": "18px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-lg": ["16px", {"lineHeight": "20px", "fontWeight": "600"}], "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}], "display-currency": ["32px", {"lineHeight": "40px", "fontWeight": "700"}], "headline-md-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}], "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors -ml-1" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-lg text-title-lg text-on-surface truncate">Business Insights</h1></div><div class="flex items-center gap-space-sm flex-shrink-0"><button aria-label="Switch Language" class="inline-flex items-center justify-center h-8 px-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[15px] mr-1">language</span><span>EN</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-space-xl space-y-space-md">
+<!-- Time Period Selector Chips -->
+<section class="w-full pt-space-xs">
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-space-xs">
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95" type="button">
+        Today
+      </button>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-primary text-on-primary shadow-sm flex items-center gap-1 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+        This Week
+      </button>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95" type="button">
+        This Month
+      </button>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95" type="button">
+        Last 30 Days
+      </button>
+</div>
+</section>
+<!-- 1. Weekly Performance Summary Card -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm space-y-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Weekly Overview</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-display-currency text-display-currency text-on-surface">₹1,12,450</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px] mr-0.5 text-primary">arrow_upward</span>
+            +14%
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Gross Revenue (Mon - Sun)</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+</div>
+</div>
+<!-- Profit Metrics Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="font-body-sm text-body-sm text-secondary block">Gross Profit</span>
+<span class="font-title-lg text-title-lg text-on-surface block mt-0.5">₹28,600</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container mt-1 inline-block">Margin 25.4%</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary block">Net Profit (Est.)</span>
+<span class="material-symbols-outlined text-secondary text-[14px]">info</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface block mt-0.5">₹18,400</span>
+<span class="font-body-sm text-[11px] leading-tight text-secondary mt-1 block">After rent, power, staff chai</span>
+</div>
+</div>
+<!-- Micro Context Note -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary flex-shrink-0">receipt_long</span>
+<p class="font-body-sm text-[11px] leading-tight text-secondary">
+        Estimated accurately from 84 recorded counter sales &amp; 9 expense chits.
+      </p>
+</div>
+</section>
+<!-- 2. Trend Visualizer: Sales vs Purchases -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Sales vs Stock Purchase</h2>
+<p class="font-body-sm text-body-sm text-secondary">Daily counter cashflow pulse</p>
+</div>
+<!-- Minimalist Legend -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+<span class="font-label-sm text-[11px] text-secondary">Sales</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest inline-block"></span>
+<span class="font-label-sm text-[11px] text-secondary">Buys</span>
+</div>
+</div>
+</div>
+<!-- High Legibility Comparative Bar Chart -->
+<div class="pt-space-xs">
+<div class="grid grid-cols-7 gap-2 items-end h-32 w-full pt-4 pb-1">
+<!-- Mon -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 35%;" title="Purchase: ₹7,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 50%;" title="Sales: ₹12,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">M</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 40%;" title="Purchase: ₹8,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 62%;" title="Sales: ₹15,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">T</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 60%;" title="Purchase: ₹14,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 75%;" title="Sales: ₹18,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">W</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 25%;" title="Purchase: ₹5,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 58%;" title="Sales: ₹14,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">T</span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 45%;" title="Purchase: ₹10,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 87%;" title="Sales: ₹21,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">F</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 30%;" title="Purchase: ₹6,500"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 100%;" title="Sales: ₹24,000"></div>
+</div>
+<span class="font-label-sm text-[11px] font-bold text-on-surface mt-1.5">S</span>
+</div>
+<!-- Sun -->
+<div class="flex flex-col items-center h-full justify-end group">
+<div class="flex items-end gap-1 w-full justify-center h-full">
+<div class="w-3 bg-surface-container-highest rounded-t-sm" style="height: 15%;" title="Purchase: ₹3,000"></div>
+<div class="w-3 bg-primary rounded-t-sm" style="height: 33%;" title="Sales: ₹8,000"></div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary mt-1.5">S</span>
+</div>
+</div>
+</div>
+<!-- Mini arithmetic insight -->
+<div class="pt-space-xs flex items-center justify-between text-secondary font-body-sm text-body-sm">
+<span>Highest Sale Day: <strong class="text-on-surface font-title-md">Saturday (₹24k)</strong></span>
+<span class="text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface">Net Ratio: 2.1x</span>
+</div>
+</section>
+<!-- 3. Best-Selling Products (Top Movers) -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">local_fire_department</span>
+<h2 class="font-title-md text-title-md text-on-surface">Top Fast Movers</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">This week</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Item 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="min-w-0 pr-space-xs flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-primary bg-primary w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+<h3 class="font-title-md text-[14px] text-on-surface truncate">Fast-Charging 20W Type-C Adapter</h3>
+</div>
+<div class="flex items-center gap-space-xs mt-1 ml-6.5 text-secondary font-body-sm text-body-sm">
+<span>42 pcs sold</span>
+<span>•</span>
+<span class="font-label-sm text-on-surface">₹21,000</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] bg-surface-container-high px-2 py-1 rounded text-on-surface flex-shrink-0 font-medium">
+          +25% margin
+        </span>
+</div>
+<!-- Item 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="min-w-0 pr-space-xs flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface bg-surface-container-highest w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+<h3 class="font-title-md text-[14px] text-on-surface truncate">Micro USB Fast Sync Cable</h3>
+</div>
+<div class="flex items-center gap-space-xs mt-1 ml-6.5 text-secondary font-body-sm text-body-sm">
+<span>38 pcs sold</span>
+<span>•</span>
+<span class="font-label-sm text-on-surface">₹5,662</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary flex-shrink-0">
+          Steady stock
+        </span>
+</div>
+<!-- Item 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="min-w-0 pr-space-xs flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface bg-surface-container-highest w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+<h3 class="font-title-md text-[14px] text-on-surface truncate">boAt Braided Type-C Cable</h3>
+</div>
+<div class="flex items-center gap-space-xs mt-1 ml-6.5 text-secondary font-body-sm text-body-sm">
+<span>24 pcs sold</span>
+<span>•</span>
+<span class="font-label-sm text-on-surface">₹5,976</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] text-secondary flex-shrink-0">
+          Low rack count
+        </span>
+</div>
+</div>
+</section>
+<!-- 4. Slow-Moving Products (Capital Stuck Alert) -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">warning</span>
+<h2 class="font-title-md text-title-md text-on-surface">Capital Stuck Alerts</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Dead Inventory</span>
+</div>
+<div class="space-y-space-sm">
+<!-- Stuck Item 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-low space-y-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Noise Bluetooth Earbuds</h3>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">0 sold in past 14 days • 12 pcs sitting on shelf</p>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="font-label-md text-label-md text-on-surface block">₹11,400</span>
+<span class="font-body-sm text-[11px] text-secondary">trapped value</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">inventory_2</span>
+            Cost/Unit: ₹950
+          </span>
+<button class="px-space-sm py-1.5 bg-primary text-on-primary font-label-sm text-[12px] rounded-lg active:scale-95 transition-transform flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">sell</span>
+            Plan Offer / Discount
+          </button>
+</div>
+</div>
+<!-- Stuck Item 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between gap-space-xs">
+<div>
+<h3 class="font-title-md text-[14px] text-on-surface">Car Dashboard Mount (Universal)</h3>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">Only 1 sold in 21 days • 8 pcs in stock</p>
+<div class="mt-1 font-label-sm text-[12px] text-secondary">
+            Capital stuck: <strong class="text-on-surface font-title-md">₹2,400</strong>
+</div>
+</div>
+<button class="px-space-sm py-1.5 bg-surface-container text-on-surface font-label-sm text-[12px] rounded-lg hover:bg-surface-container-high active:scale-95 transition-transform whitespace-nowrap" type="button">
+          Clearance Bundling
+        </button>
+</div>
+</div>
+</section>
+<!-- 5. Quick Navigation to Detailed Books -->
+<section class="space-y-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider block px-1">Detailed Ledger Drilldown</span>
+<!-- Link 1 -->
+<a class="w-full p-space-md bg-surface-container-lowest rounded-lg shadow-sm flex items-center justify-between text-left hover:bg-surface-container-low transition-colors active:scale-[0.99] block" href="javascript:void(0)">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]">calculate</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Profit &amp; Loss Statements</span>
+<span class="font-body-sm text-body-sm text-secondary block mt-0.5">Daily, monthly &amp; quarterly breakdown</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface text-[22px] flex-shrink-0">arrow_forward</span>
+</a>
+<!-- Link 2 -->
+<a class="w-full p-space-md bg-surface-container-lowest rounded-lg shadow-sm flex items-center justify-between text-left hover:bg-surface-container-low transition-colors active:scale-[0.99] block" href="javascript:void(0)">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]">account_balance_wallet</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Business Capital &amp; Cash In Hand</span>
+<span class="font-body-sm text-body-sm text-secondary block mt-0.5">Counter cash drawer + bank balance reconciliation</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface text-[22px] flex-shrink-0">arrow_forward</span>
+</a>
+</section>
+</div></main></body></html>

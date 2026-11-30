@@ -1498,8 +1498,8 @@ Then the commands a person runs, grouped, each with a one-line explanation and t
 |---|---|
 | Docker (first) | `docker compose up --build` (web app on port 3000, no secrets), `docker compose down`. Say this is the command to run first. |
 | Setup | `pnpm install`, `cp .env.sample .env`, `pnpm env:check`, `pnpm env:sync` |
-| Local app | `pnpm dev` (Expo start, all platforms), `pnpm --dir apps/mobile expo start --web`, `--android`, `--ios`, and `expo start --clear` |
-| Web export | `pnpm --dir apps/mobile expo export --platform web` and how the static files are served |
+| Local app | `pnpm dev` (Expo start, all platforms), `pnpm -C apps/mobile run web`, `run android`, `run ios`, and `pnpm -C apps/mobile exec expo start --clear` |
+| Web export | `pnpm -C apps/mobile run export:web` and how the static files are served |
 | Android | `eas build -p android --profile preview` (APK) and `--profile production` (store). Say what each profile writes. |
 | iOS | `eas build -p ios --profile preview` and `--profile production`. Say that a Mac and an Apple account are required to install on a phone. |
 | EAS | `eas login`, `eas init`, `eas build`, `eas submit -p android` and `-p ios`. One line per flag used (`-p`, `--profile`). |

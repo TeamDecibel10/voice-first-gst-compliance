@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f7f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-fixed": "#fcdeb5", "on-secondary-fixed": "#0d1c2e", "secondary-fixed-dim": "#b9c7df", "primary-fixed": "#dae2fd", "error-container": "#ffdad6", "inverse-primary": "#bec6e0", "on-tertiary-fixed-variant": "#574425", "on-error-container": "#93000a", "on-background": "#181c20", "outline-variant": "#c6c6cd", "surface-bright": "#f7f9ff", "surface-tint": "#565e74", "secondary-fixed": "#d5e3fc", "on-surface": "#181c20", "on-primary-fixed": "#131b2e", "surface-container-highest": "#e0e3e8", "on-primary-fixed-variant": "#3f465c", "surface-variant": "#e0e3e8", "secondary": "#515f74", "tertiary-container": "#271901", "tertiary-fixed-dim": "#dec29a", "on-surface-variant": "#45464d", "surface-container": "#ebeef3", "outline": "#76777d", "surface-container-low": "#f1f4f9", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "on-error": "#ffffff", "inverse-on-surface": "#eef1f6", "on-secondary-container": "#57657a", "surface-dim": "#d7dadf", "on-primary-container": "#7c839b", "secondary-container": "#d5e3fc", "on-tertiary-fixed": "#271901", "primary-container": "#131b2e", "error": "#ba1a1a", "inverse-surface": "#2d3135", "primary-fixed-dim": "#bec6e0", "tertiary": "#000000", "on-tertiary-container": "#98805d", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface": "#f7f9ff", "surface-container-high": "#e5e8ee", "background": "#f7f9ff", "primary": "#000000", "on-secondary-fixed-variant": "#3a485b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-tablet": "1.5rem", "space-xl": "2rem", "space-sm": "0.5rem", "gutter": "1rem", "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "gutter-tablet": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "label-lg": ["Inter"], "headline-md": ["Inter"], "title-md": ["Inter"], "headline-md-mobile": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "display-currency": ["Inter"], "body-md": ["Inter"], "title-lg": ["Inter"] }, fontSize: { "label-lg": ["16px", { lineHeight: "20px", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", fontWeight: "600" }], "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }], "headline-md-mobile": ["20px", { lineHeight: "26px", fontWeight: "600" }], "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.5px", fontWeight: "600" }], "label-md": ["14px", { lineHeight: "18px", fontWeight: "600" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "headline-lg": ["30px", { lineHeight: "38px", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }], "display-currency": ["32px", { lineHeight: "40px", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="GST Assist Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDulIxFoTuEgwQ-Y-tXb2O2QLgmWfdyd1Z5w9KlmTe7ND254Oo6-Xn32Wv6A5s73IU_ll0DD5FP-R7HxuWro42RyiFYKTsPDIPMR4KlQRXmVrjTSCHDLWiQW0vD1MsqZNsSb7wNUCCuP7LIIu5dMyk-IPvoU96lNF7Dq9Kpp4eXSphoOnhAfAFMoxxIO65JnTqvefdl3oUQVw7_WbL5OljXJ3Del3sSztK-vA0qUaVXwQ"/><h1 class="font-title-md text-title-md text-on-surface truncate max-w-[140px]">Gstin Onboarding Step</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Voice Guide Help" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">mic</span></button><button aria-label="Language Toggle" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">translate</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-14 pb-safe bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-28">
+<!-- Voice Entry Banner -->
+<div class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-md shadow-md transition-all" id="voice-banner">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+            VOICE FILL
+          </span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim truncate" id="voice-status">
+            Tap mic &amp; speak naturally
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-primary">
+          “Sold 2 chargers to Suresh for ₹1,000”
+        </p>
+</div>
+<button aria-label="Start Voice Entry" class="shrink-0 w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-95 transition-transform" id="voice-mic-btn" type="button">
+<span class="material-symbols-outlined text-[24px]" id="voice-mic-icon">mic</span>
+</button>
+</div>
+</div>
+<!-- Product Search & Selected Product -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface" for="product-search">
+      Product
+    </label>
+<div class="flex items-center gap-space-sm bg-surface-container-lowest rounded-xl px-space-md h-13 shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] shrink-0">search</span>
+<input class="w-full bg-transparent font-body-lg text-body-lg text-on-surface placeholder:text-outline focus:outline-none py-3" id="product-search" placeholder="Search product or scan barcode" type="text"/>
+<button aria-label="Scan Barcode" class="shrink-0 w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+</button>
+</div>
+<!-- Selected Product Card -->
+<div class="flex items-center justify-between gap-space-sm bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0 flex-1">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">
+            Fast-Charging 20W Type-C Adapter
+          </span>
+<div class="flex items-center gap-space-sm mt-0.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+              Stock: 32 pcs
+            </span>
+</div>
+</div>
+</div>
+<button aria-label="Change Product" class="shrink-0 px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm active:scale-95 transition-transform" type="button">
+        Change
+      </button>
+</div>
+</div>
+<!-- Quantity, Unit & Selling Price -->
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Quantity + Unit -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="qty-input">
+        Quantity
+      </label>
+<div class="flex items-center justify-between gap-1 mt-1">
+<button aria-label="Decrease Quantity" class="w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-transform" id="qty-minus" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<input class="w-12 text-center bg-transparent font-headline-md-mobile text-headline-md-mobile text-on-surface focus:outline-none" id="qty-input" min="1" type="number" value="2"/>
+<button aria-label="Increase Quantity" class="w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-transform" id="qty-plus" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-1 pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Unit</span>
+<select aria-label="Unit" class="bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded-lg px-2 py-1 focus:outline-none" id="unit-select">
+<option selected="" value="Pcs">Pcs</option>
+<option value="Box">Box</option>
+<option value="Set">Set</option>
+</select>
+</div>
+</div>
+<!-- Selling Price -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="price-input">
+        Selling Price (each)
+      </label>
+<div class="flex items-center gap-1 mt-1 bg-surface-container-low rounded-lg px-3 h-11">
+<span class="font-title-lg text-title-lg text-on-surface-variant">₹</span>
+<input class="w-full bg-transparent font-headline-md-mobile text-headline-md-mobile text-on-surface focus:outline-none" id="price-input" min="0" type="number" value="500"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        MRP: ₹599
+      </span>
+</div>
+</div>
+<!-- Customer Selector -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">
+        Customer
+      </label>
+<button class="font-label-md text-label-md text-secondary flex items-center gap-0.5 active:opacity-70" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+        New
+      </button>
+</div>
+<button class="w-full flex items-center justify-between gap-space-sm bg-surface-container-lowest rounded-xl p-space-md shadow-sm text-left active:scale-[0.99] transition-transform" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-title-md text-title-md shrink-0">
+          SK
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">
+            Suresh Kumar
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            +91 98480 12345
+          </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] shrink-0">expand_more</span>
+</button>
+</div>
+<!-- Payment Method Chips -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface">
+      Payment Method
+    </span>
+<div class="grid grid-cols-3 gap-space-xs" id="payment-chips">
+<button class="payment-chip flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm transition-all active:scale-95" data-method="Cash" type="button">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+<span class="font-label-sm text-label-sm">Cash</span>
+</button>
+<button class="payment-chip flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-primary text-on-primary shadow-md transition-all active:scale-95" data-method="UPI / QR" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+<span class="font-label-sm text-label-sm">UPI / QR</span>
+</button>
+<button class="payment-chip flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm transition-all active:scale-95" data-method="Credit (Udhaar)" type="button">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+<span class="font-label-sm text-label-sm text-center leading-tight">Credit (Udhaar)</span>
+</button>
+</div>
+</div>
+<!-- Expandable More Options Accordion -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button aria-expanded="false" class="w-full flex items-center justify-between p-space-md text-left active:bg-surface-container-low transition-colors" id="more-options-toggle" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">tune</span>
+<span class="font-label-md text-label-md text-on-surface">
+          More options (Discount, Notes, GST)
+        </span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-200" id="more-options-chevron">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md flex-col gap-space-sm" id="more-options-content">
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="discount-input">Discount (₹)</label>
+<input class="w-full bg-surface-container-low rounded-lg px-3 h-11 font-body-md text-body-md text-on-surface focus:outline-none" id="discount-input" min="0" type="number" value="0"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="gst-select">GST Rate</label>
+<select class="w-full bg-surface-container-low rounded-lg px-3 h-11 font-body-md text-body-md text-on-surface focus:outline-none" id="gst-select">
+<option selected="" value="0">Included (18%)</option>
+<option value="5">5% Extra</option>
+<option value="12">12% Extra</option>
+<option value="18">18% Extra</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="notes-input">Bill Notes</label>
+<input class="w-full bg-surface-container-low rounded-lg px-3 h-11 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="notes-input" placeholder="e.g. 6 months warranty included" type="text"/>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-3 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+<div class="flex items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Amount</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface" id="total-amount">₹1,000.00</span>
+</div>
+<button class="flex-1 h-14 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all" id="save-confirm-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save &amp; Confirm</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const qtyInput = document.getElementById('qty-input');
+    const qtyMinus = document.getElementById('qty-minus');
+    const qtyPlus = document.getElementById('qty-plus');
+    const priceInput = document.getElementById('price-input');
+    const discountInput = document.getElementById('discount-input');
+    const gstSelect = document.getElementById('gst-select');
+    const totalDisplay = document.getElementById('total-amount');
+
+    function updateTotal() {
+      const qty = Math.max(1, parseFloat(qtyInput.value) || 0);
+      const price = Math.max(0, parseFloat(priceInput.value) || 0);
+      const discount = Math.max(0, parseFloat(discountInput.value) || 0);
+      const gstRate = parseFloat(gstSelect.value) || 0;
+
+      let subtotal = Math.max(0, qty * price - discount);
+      let total = subtotal + (subtotal * gstRate) / 100;
+
+      totalDisplay.textContent = '\u20B9' + total.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    qtyMinus.addEventListener('click', () => {
+      const current = parseInt(qtyInput.value, 10) || 1;
+      if (current > 1) {
+        qtyInput.value = current - 1;
+        updateTotal();
+      }
+    });
+
+    qtyPlus.addEventListener('click', () => {
+      const current = parseInt(qtyInput.value, 10) || 1;
+      qtyInput.value = current + 1;
+      updateTotal();
+    });
+
+    [qtyInput, priceInput, discountInput, gstSelect].forEach((el) => {
+      el.addEventListener('input', updateTotal);
+      el.addEventListener('change', updateTotal);
+    });
+
+    // Payment method chips
+    const chips = document.querySelectorAll('.payment-chip');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-md');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          const icon = c.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        });
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-md');
+        const activeIcon = chip.querySelector('.material-symbols-outlined');
+        if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+      });
+    });
+
+    // More options accordion
+    const moreToggle = document.getElementById('more-options-toggle');
+    const moreContent = document.getElementById('more-options-content');
+    const moreChevron = document.getElementById('more-options-chevron');
+
+    moreToggle.addEventListener('click', () => {
+      const isExpanded = moreToggle.getAttribute('aria-expanded') === 'true';
+      moreToggle.setAttribute('aria-expanded', String(!isExpanded));
+      moreContent.classList.toggle('hidden');
+      moreContent.classList.toggle('flex');
+      moreChevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    // Voice mic micro-interaction
+    const voiceBtn = document.getElementById('voice-mic-btn');
+    const voiceStatus = document.getElementById('voice-status');
+    const voiceIcon = document.getElementById('voice-mic-icon');
+    let listening = false;
+
+    voiceBtn.addEventListener('click', () => {
+      listening = !listening;
+      if (listening) {
+        voiceStatus.textContent = 'Listening... Speak now';
+        voiceIcon.textContent = 'graphic_eq';
+        voiceBtn.classList.add('animate-pulse', 'bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        voiceBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+      } else {
+        voiceStatus.textContent = 'Tap mic & speak naturally';
+        voiceIcon.textContent = 'mic';
+        voiceBtn.classList.remove('animate-pulse', 'bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        voiceBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      }
+    });
+
+    // Save & Confirm feedback
+    const saveBtn = document.getElementById('save-confirm-btn');
+    saveBtn.addEventListener('click', () => {
+      const originalHTML = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span><span>Sale Saved!</span>';
+      saveBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      saveBtn.classList.remove('bg-primary', 'text-on-primary');
+      setTimeout(() => {
+        saveBtn.innerHTML = originalHTML;
+        saveBtn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+        saveBtn.classList.add('bg-primary', 'text-on-primary');
+      }, 1800);
+    });
+  })();
+</script></main></body></html>

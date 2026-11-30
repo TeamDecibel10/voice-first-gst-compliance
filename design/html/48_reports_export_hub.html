@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#e0e3e8", "inverse-surface": "#2d3135", "on-secondary-container": "#57657a", "tertiary-container": "#271901", "tertiary-fixed-dim": "#dec29a", "secondary": "#515f74", "surface-container-highest": "#e0e3e8", "on-tertiary-fixed-variant": "#574425", "secondary-container": "#d5e3fc", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#fcdeb5", "error-container": "#ffdad6", "surface-dim": "#d7dadf", "on-primary-fixed-variant": "#3f465c", "outline-variant": "#c6c6cd", "secondary-fixed": "#d5e3fc", "primary-container": "#131b2e", "surface-container-low": "#f1f4f9", "on-error-container": "#93000a", "on-secondary-fixed": "#0d1c2e", "on-background": "#181c20", "secondary-fixed-dim": "#b9c7df", "error": "#ba1a1a", "primary-fixed": "#dae2fd", "outline": "#76777d", "on-surface-variant": "#45464d", "on-surface": "#181c20", "on-error": "#ffffff", "on-tertiary-fixed": "#271901", "on-secondary": "#ffffff", "tertiary": "#000000", "on-primary-fixed": "#131b2e", "surface-container-high": "#e5e8ee", "inverse-on-surface": "#eef1f6", "surface": "#f7f9ff", "inverse-primary": "#bec6e0", "background": "#f7f9ff", "on-primary-container": "#7c839b", "on-secondary-fixed-variant": "#3a485b", "surface-bright": "#f7f9ff", "surface-tint": "#565e74", "primary-fixed-dim": "#bec6e0", "on-tertiary-container": "#98805d", "on-tertiary": "#ffffff", "primary": "#000000", "on-primary": "#ffffff", "surface-container": "#ebeef3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-tablet": "1.5rem", "space-md": "1rem", "margin": "1rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem" }, "fontFamily": { "label-md": ["Inter"], "headline-md": ["Inter"], "title-md": ["Inter"], "body-lg": ["Inter"], "label-lg": ["Inter"], "title-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "display-currency": ["Inter"], "headline-md-mobile": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"] }, "fontSize": { "label-md": ["14px", {"lineHeight": "18px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-lg": ["16px", {"lineHeight": "20px", "fontWeight": "600"}], "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}], "display-currency": ["32px", {"lineHeight": "40px", "fontWeight": "700"}], "headline-md-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}], "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors -ml-1" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-lg text-title-lg text-on-surface truncate">Reports &amp; Export</h1></div><div class="flex items-center gap-space-sm flex-shrink-0"><button aria-label="Switch Language" class="inline-flex items-center justify-center h-8 px-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[15px] mr-1">language</span><span>EN</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-12">
+<!-- Subtitle Intro Header -->
+<section class="px-margin pt-space-md pb-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Audit Compliant</span>
+</div>
+<h2 class="font-headline-md-mobile text-headline-md-mobile text-on-surface">Financial Statements</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">CA-ready reports, ledger summaries and tax spreadsheets.</p>
+</section>
+<!-- Section 1: Quick Date Filter Selector -->
+<section class="py-space-sm">
+<div class="flex items-center justify-between px-margin mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Reporting Period</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">FY 2024–25</span>
+</div>
+<div class="flex gap-space-xs overflow-x-auto px-margin no-scrollbar pb-1">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span>This Month (Oct 2024)</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md flex-shrink-0">
+<span>Last Month (Sep)</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md flex-shrink-0">
+<span>Quarter 2 (Jul - Sep)</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Custom Range</span>
+</button>
+</div>
+</section>
+<!-- Section 3: One-Tap Share to CA / Tax Advocate (Elevated Prominence) -->
+<section class="px-margin py-space-sm">
+<div class="bg-primary-container text-on-primary rounded-xl p-space-md relative overflow-hidden shadow-md">
+<div class="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-surface-tint/10 pointer-events-none"></div>
+<div class="flex items-start gap-space-sm relative z-10">
+<div class="w-10 h-10 rounded-lg bg-surface/10 flex items-center justify-center flex-shrink-0 text-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">folder_zip</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-tint/20 text-primary-fixed font-label-sm text-label-sm mb-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Kirana Monthly Packet</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-white">Send Monthly Packet to CA</h3>
+<p class="font-body-md text-body-md text-on-primary-container mt-1">
+            Packages Sales, Purchases, Bank summary, and Expense bills into a single CA-ready ZIP &amp; summary ledger.
+          </p>
+<div class="mt-space-md flex flex-col gap-space-xs">
+<button class="w-full h-[52px] bg-white text-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px] text-green-700" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>Send to CA via WhatsApp</span>
+</button>
+<div class="flex items-center justify-between pt-1 px-1">
+<span class="font-body-sm text-body-sm text-on-primary-container">CA: Rajesh Sharma &amp; Assoc.</span>
+<button class="font-label-sm text-label-sm text-primary-fixed hover:underline flex items-center gap-0.5">
+                Change CA <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Insight Banner -->
+<section class="px-margin py-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+</div>
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">October Ready Invoices</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">142 Invoices Cleared</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+        100% Matched
+      </span>
+</div>
+</section>
+<!-- Section 2: Available Report Categories -->
+<section class="px-margin py-space-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface">Available Registers &amp; Reports</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">7 Reports</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- 1. Sales Report -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Sales Report</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Daily Updated</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Counter sales, customer names, bill numbers, payment modes.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-xs">
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>PDF</span>
+</button>
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">table_chart</span>
+<span>Excel / CSV</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 2. Purchase Register -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Purchase Register</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">ITC Verified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Distributor tax invoices, GSTINs, inward items, HSN summaries.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-xs">
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>PDF</span>
+</button>
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">table_chart</span>
+<span>Excel / CSV</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 3. Daily & Monthly P&L -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">balance</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Daily &amp; Monthly P&amp;L</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Real-time</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Step-down income statement, gross/net margins, operating expenses.
+            </p>
+<div class="mt-space-sm flex items-center">
+<button class="w-full h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download P&amp;L Statement (PDF)</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 4. Inventory Valuation Report -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Inventory Valuation</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">48 items</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Opening/closing stock, stock-in-hand valuation &amp; low stock alerts.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-xs">
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">table_chart</span>
+<span>Excel</span>
+</button>
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 5. Customer Dues (Khata Udhaar) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Customer Dues (Khata)</h4>
+<span class="font-body-sm text-body-sm text-error font-semibold">₹34,800 Due</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Unpaid balances, overdue days, customer contact numbers.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-xs">
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px] text-green-700" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>WhatsApp Share</span>
+</button>
+<button class="flex-1 h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>PDF</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 6. Supplier Outstanding -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">store</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Supplier Outstanding</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">12 Vendors</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Bills payable, payment due dates, distributor bank accounts.
+            </p>
+<div class="mt-space-sm flex items-center">
+<button class="w-full h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download Payable Ledger (PDF)</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 7. CMP-08 / GSTR-4 Tax Computation -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-title-md text-title-md text-on-surface truncate">CMP-08 / GSTR-4 Tax</h4>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-bold">1% Composition</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+              Quarterly summary, 1% composition tax breakdown, challan history.
+            </p>
+<div class="mt-space-sm flex items-center">
+<button class="w-full h-10 rounded-lg bg-primary hover:bg-on-surface-variant text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download CA Format PDF</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 4: Recent Export Downloads History -->
+<section class="px-margin pt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">history</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Recent Downloads</h3>
+</div>
+<button class="font-label-sm text-label-sm text-secondary hover:underline">Clear History</button>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Item 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate block">Q2_CMP08_Computation.pdf</span>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Downloaded 17 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>2.4 MB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0">
+<button aria-label="Open File" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">open_in_new</span>
+</button>
+<button aria-label="Share File" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-green-700 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+<div class="min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate block">Sep_2024_Sales_Register.xlsx</span>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Downloaded 02 Oct</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>180 KB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0">
+<button aria-label="Open File" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">open_in_new</span>
+</button>
+<button aria-label="Share File" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Helpful Kirana Tax Reminder -->
+<footer class="px-margin pt-space-lg text-center">
+<div class="inline-flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Encrypted &amp; Stored securely on Indian GST Portal standards</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple micro-interaction for date chip toggling
+  const chips = document.querySelectorAll('section:nth-of-type(2) button');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => {
+        c.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md flex-shrink-0';
+      });
+      chip.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex-shrink-0 shadow-sm';
+    });
+  });
+</script></main></body></html>

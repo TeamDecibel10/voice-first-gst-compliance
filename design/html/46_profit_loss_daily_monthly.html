@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#e0e3e8", "inverse-surface": "#2d3135", "on-secondary-container": "#57657a", "tertiary-container": "#271901", "tertiary-fixed-dim": "#dec29a", "secondary": "#515f74", "surface-container-highest": "#e0e3e8", "on-tertiary-fixed-variant": "#574425", "secondary-container": "#d5e3fc", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#fcdeb5", "error-container": "#ffdad6", "surface-dim": "#d7dadf", "on-primary-fixed-variant": "#3f465c", "outline-variant": "#c6c6cd", "secondary-fixed": "#d5e3fc", "primary-container": "#131b2e", "surface-container-low": "#f1f4f9", "on-error-container": "#93000a", "on-secondary-fixed": "#0d1c2e", "on-background": "#181c20", "secondary-fixed-dim": "#b9c7df", "error": "#ba1a1a", "primary-fixed": "#dae2fd", "outline": "#76777d", "on-surface-variant": "#45464d", "on-surface": "#181c20", "on-error": "#ffffff", "on-tertiary-fixed": "#271901", "on-secondary": "#ffffff", "tertiary": "#000000", "on-primary-fixed": "#131b2e", "surface-container-high": "#e5e8ee", "inverse-on-surface": "#eef1f6", "surface": "#f7f9ff", "inverse-primary": "#bec6e0", "background": "#f7f9ff", "on-primary-container": "#7c839b", "on-secondary-fixed-variant": "#3a485b", "surface-bright": "#f7f9ff", "surface-tint": "#565e74", "primary-fixed-dim": "#bec6e0", "on-tertiary-container": "#98805d", "on-tertiary": "#ffffff", "primary": "#000000", "on-primary": "#ffffff", "surface-container": "#ebeef3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-tablet": "1.5rem", "space-md": "1rem", "margin": "1rem", "gutter-tablet": "1.5rem", "space-lg": "1.5rem", "space-xl": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem" }, "fontFamily": { "label-md": ["Inter"], "headline-md": ["Inter"], "title-md": ["Inter"], "body-lg": ["Inter"], "label-lg": ["Inter"], "title-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "display-currency": ["Inter"], "headline-md-mobile": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"] }, "fontSize": { "label-md": ["14px", {"lineHeight": "18px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-lg": ["16px", {"lineHeight": "20px", "fontWeight": "600"}], "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}], "display-currency": ["32px", {"lineHeight": "40px", "fontWeight": "700"}], "headline-md-mobile": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "600"}], "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors -ml-1" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-lg text-title-lg text-on-surface truncate">Profit &amp; Loss</h1></div><div class="flex items-center gap-space-sm flex-shrink-0"><button aria-label="Switch Language" class="inline-flex items-center justify-center h-8 px-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[15px] mr-1">language</span><span>EN</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive View Switcher Tabs -->
+<div class="px-margin pt-space-sm pb-space-sm bg-surface">
+<div class="flex p-1 rounded-xl bg-surface-container-high">
+<button class="flex-1 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md text-center shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5" id="tab-daily" onclick="switchTab('daily')">
+<span class="material-symbols-outlined text-[18px]">today</span>
+<span>Daily P&amp;L</span>
+</button>
+<button class="flex-1 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md text-center hover:text-on-surface transition-all duration-200 flex items-center justify-center gap-1.5" id="tab-monthly" onclick="switchTab('monthly')">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Monthly P&amp;L</span>
+</button>
+</div>
+</div>
+<!-- Date Navigation Selector -->
+<div class="px-margin py-2.5 flex items-center justify-between bg-surface">
+<button aria-label="Previous day" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-title-md text-title-md cursor-pointer active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-secondary text-[18px]">event</span>
+<span id="date-label">Today, 17 Oct 2024</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">arrow_drop_down</span>
+</div>
+<button aria-label="Next day" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="px-margin space-y-space-md pt-space-xs pb-28">
+<!-- 1. Net Profit Hero Card -->
+<div class="rounded-xl p-space-md bg-surface-container-lowest shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Today's Real Take-Home</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-body-sm font-label-sm bg-secondary-container text-on-secondary-fixed font-semibold">
+            +16.9% Margin
+          </span>
+</div>
+<button aria-label="Explain calculation" class="flex items-center gap-0.5 text-secondary hover:text-on-surface font-label-sm text-label-sm" onclick="toggleCalcModal()">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span>How?</span>
+</button>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="font-display-currency text-display-currency text-on-surface tracking-tight">₹3,120</span>
+<span class="font-label-md text-label-md text-secondary font-medium">Shuddh Munafa</span>
+</div>
+<div class="flex items-center gap-2 pt-2.5 bg-surface-container-low px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Calculated from <strong class="text-on-surface font-semibold">14 counter bills</strong> &amp; <strong class="text-on-surface font-semibold">2 expenses</strong>
+</p>
+</div>
+</div>
+<!-- 2. Plain Language Step-Down Ledger -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calculate</span>
+<h2 class="font-title-md text-title-md text-on-surface">Step-by-Step Breakdown</h2>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Cash &amp; Due</span>
+</div>
+<!-- Itemized Step-Down Flow -->
+<div class="space-y-3">
+<!-- Sales -->
+<div class="flex items-start justify-between">
+<div class="flex gap-2">
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm flex items-center justify-center font-bold mt-0.5">+</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Counter Sales</p>
+<p class="font-body-sm text-body-sm text-secondary">14 tax invoices generated</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-bold">₹18,450</span>
+</div>
+<!-- Sales Returns -->
+<div class="flex items-start justify-between">
+<div class="flex gap-2">
+<span class="w-5 h-5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center justify-center font-bold mt-0.5">-</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Customer Returns</p>
+<p class="font-body-sm text-body-sm text-secondary">1 return (Packet broken)</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-error font-medium">-₹250</span>
+</div>
+<!-- Subtotal 1: Net Sales -->
+<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">drag_handle</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Net Sales Revenue</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">₹18,200</span>
+</div>
+<!-- COGS -->
+<div class="flex items-start justify-between pt-1">
+<div class="flex gap-2">
+<span class="w-5 h-5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center justify-center font-bold mt-0.5">-</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Cost of Goods Sold (COGS)</p>
+<p class="font-body-sm text-body-sm text-secondary">Wholesale purchase value of sold stock</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-error font-medium">-₹13,650</span>
+</div>
+<!-- Subtotal 2: Gross Profit -->
+<div class="p-3 rounded-lg bg-surface-container-high flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">equal</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Gross Profit (Gross Kamai)</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary pl-6">25.0% product margin</p>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-bold">₹4,550</span>
+</div>
+<!-- Operating Expenses Accordion/Group -->
+<div class="pt-1">
+<div class="flex items-start justify-between mb-2">
+<div class="flex gap-2">
+<span class="w-5 h-5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center justify-center font-bold mt-0.5">-</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Shop Operating Expenses</p>
+<p class="font-body-sm text-body-sm text-secondary">Overhead, staff &amp; logistics</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-error font-medium">-₹1,430</span>
+</div>
+<!-- Micro line items for expenses -->
+<div class="ml-7 pl-3 space-y-2 py-2 bg-surface-container-lowest">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">bolt</span>
+                BESCOM Electricity (pro-rated daily)
+              </span>
+<span class="text-on-surface font-medium">-₹80</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">local_cafe</span>
+                Staff Tea &amp; Evening Snacks
+              </span>
+<span class="text-on-surface font-medium">-₹180</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">local_shipping</span>
+                Transport &amp; Tempo Freight
+              </span>
+<span class="text-on-surface font-medium">-₹350</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">storefront</span>
+                Shop Rent (pro-rated day share)
+              </span>
+<span class="text-on-surface font-medium">-₹820</span>
+</div>
+</div>
+</div>
+<!-- Grand Total: Shuddh Munafa -->
+<div class="p-3.5 rounded-xl bg-primary text-on-primary flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+<div>
+<p class="font-label-sm text-label-sm uppercase tracking-wide opacity-80">Final Net Profit</p>
+<h3 class="font-title-lg text-title-lg font-bold leading-tight">Shuddh Munafa</h3>
+</div>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold">₹3,120</span>
+<p class="font-body-sm text-body-sm opacity-80">In-hand money</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Honesty Notice & Math Explanation Card -->
+<div class="rounded-xl p-space-md bg-surface-container-low space-y-3">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">Kirana Simple Math</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Net Profit = (Selling Price - Cost Price) minus your daily shop expenses. Electricity and monthly shop rent are pro-rated daily for accuracy.
+          </p>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">
+          All supplier bills are recorded for today. Figures are 100% accurate.
+        </p>
+</div>
+</div>
+<!-- 4. Monthly Overview Sneak Peek Card -->
+<div class="rounded-xl p-space-md bg-surface-container-lowest shadow-sm space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Current Month Summary</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-body-sm font-label-sm bg-secondary-container text-on-secondary-fixed">
+          1 - 17 Oct
+        </span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<p class="font-headline-md-mobile text-headline-md-mobile text-on-surface font-bold">₹54,800</p>
+<p class="font-body-sm text-body-sm text-secondary">Month to Date Net Profit</p>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+<span class="font-bold">+8%</span>
+<span class="text-secondary font-normal">vs Sep MTD</span>
+</div>
+</div>
+<!-- Quick Sparkline Bar Metric -->
+<div class="space-y-1.5 pt-1">
+<div class="flex justify-between font-body-sm text-body-sm text-secondary">
+<span>Target ₹90,000 / month</span>
+<span class="font-semibold text-on-surface">61% Achieved</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 61%;"></div>
+</div>
+</div>
+<button class="w-full mt-2 py-2.5 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 transition-colors" onclick="switchTab('monthly')">
+<span>View Full Monthly Statement &amp; Comparisons</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 5. Fixed Sticky Action Footer -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-3 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
+<div class="max-w-md mx-auto flex items-center gap-2.5">
+<button class="flex-1 h-[52px] px-3 rounded-lg bg-surface-container-highest hover:bg-surface-dim text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.99] transition-transform" onclick="triggerDownloadSlip()">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Download PDF Slip</span>
+</button>
+<button class="flex-1 h-[52px] px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.99] transition-transform" onclick="triggerShareWhatsApp()">
+<span class="material-symbols-outlined text-[20px]">share</span>
+<span>WhatsApp to CA</span>
+</button>
+</div>
+</div>
+<!-- Interactive Calculation Modal / Sheet -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex items-end justify-center hidden" id="calc-modal" onclick="toggleCalcModal()">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-t-2xl p-space-md space-y-4" onclick="event.stopPropagation()">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">auto_graph</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">Formula &amp; Rules</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" onclick="toggleCalcModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<div class="p-3 rounded-xl bg-surface-container-low">
+<p class="font-label-md text-label-md text-on-surface font-bold">1. True Item Cost</p>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">Calculated using FIFO batch purchase prices from your verified GST purchase invoices.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low">
+<p class="font-label-md text-label-md text-on-surface font-bold">2. Daily Pro-rating</p>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">Monthly store rent (₹25,000/mo) and electricity bills are divided by 30 days to reflect real daily cost.</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low">
+<p class="font-label-md text-label-md text-on-surface font-bold">3. GST Input Offset</p>
+<p class="font-body-sm text-body-sm text-secondary mt-0.5">Taxes collected and paid to government are isolated so you only see pure operational profit.</p>
+</div>
+</div>
+<button class="w-full h-[52px] rounded-lg bg-primary text-on-primary font-label-md text-label-md" onclick="toggleCalcModal()">
+        Understood, Close
+      </button>
+</div>
+</div>
+<!-- Toast Notification Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full font-label-md text-label-md shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none z-50" id="action-toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+<span id="toast-message">Daily P&amp;L Slip Downloaded</span>
+</div>
+</div>
+<script>
+  function switchTab(mode) {
+    const dailyTab = document.getElementById('tab-daily');
+    const monthlyTab = document.getElementById('tab-monthly');
+    const dateLabel = document.getElementById('date-label');
+    
+    if (mode === 'daily') {
+      dailyTab.className = "flex-1 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md text-center shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5";
+      monthlyTab.className = "flex-1 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md text-center hover:text-on-surface transition-all duration-200 flex items-center justify-center gap-1.5";
+      if (dateLabel) dateLabel.innerText = "Today, 17 Oct 2024";
+    } else {
+      monthlyTab.className = "flex-1 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md text-center shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5";
+      dailyTab.className = "flex-1 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md text-center hover:text-on-surface transition-all duration-200 flex items-center justify-center gap-1.5";
+      if (dateLabel) dateLabel.innerText = "October 2024 (Month)";
+      showToast("Switched to Monthly P&L View");
+    }
+  }
+
+  function toggleCalcModal() {
+    const modal = document.getElementById('calc-modal');
+    if (modal) {
+      modal.classList.toggle('hidden');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('action-toast');
+    const text = document.getElementById('toast-message');
+    if (toast && text) {
+      text.innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+  }
+
+  function triggerDownloadSlip() {
+    showToast("Generating Daily P&L PDF Slip...");
+  }
+
+  function triggerShareWhatsApp() {
+    showToast("Opening WhatsApp with CA summary...");
+  }
+</script></main></body></html>

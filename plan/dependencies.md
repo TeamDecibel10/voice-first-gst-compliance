@@ -4,7 +4,11 @@ Accounts and keys the app needs. Put every value in the repo-root `.env` (copy f
 
 Phone OTP is also pasted into the Supabase dashboard (Authentication → Phone), because Supabase sends the SMS. Email login is sent by Supabase Auth. This plan has no separate mail company and no mail variables.
 
-A blank API key skips that provider. The shop can still type, and replies stay as text. The rows below are what you register so voice, bills, and spoken replies work.
+A blank API key skips that provider. The shop can still type, and replies stay as text.
+
+**No keys at all is a supported run.** `docker compose up --build` serves the web app on port 3000. Login and sign-up stay off. **Try demo** opens Decibel Electronics from `apps/mobile/src/demo/decibel.json`. Supabase is required only for real accounts. The rows below are what you register when you want those accounts, live voice, and bill reading.
+
+While developing, set `EXPO_PUBLIC_SHOW_HANDSHAKE_PANEL=true` and open `/dev/handshake`. Empty variables show as not configured. Filled ones get a small connection check. The judge image sets this flag to `false`.
 
 ## Required for the working app
 
@@ -30,7 +34,7 @@ A blank API key skips that provider. The shop can still type, and replies stay a
 | — | Encrypt PAN, phone, and bank details | A random 32-byte key: `openssl rand -base64 32` | `PII_ENCRYPTION_KEY` |
 | — | Let only cron jobs call scheduled functions | A long random string | `CRON_SECRET` |
 | — | Sign short-lived spoken-reply audio links | A random 32-byte key: `openssl rand -base64 32` | `TTS_SIGNING_SECRET` |
-| — | Shared demo login | Already set in `.env.sample`: email `demo@decibel-electronics.example`, password `Decibel-Demo-Shop-2026`, business id `d3c1be10-e1ec-41ec-8b00-dec1be100001`. The seed must create that user and that shop id. Visitors never type the password. | `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`, `DEMO_BUSINESS_ID` |
+| — | Demo shop | No account and no key. The shop is the committed file `apps/mobile/src/demo/decibel.json`. | Nothing. **Try demo** loads that file. |
 
 ## So one provider outage does not stop the feature
 
